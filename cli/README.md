@@ -182,6 +182,17 @@ Open TBDs in `docs/autocal-v2-file-transfer-spec.md` (draft, 2026-12-13; pending
 - 🟠 Whether the initial `CLOSE` returns `0x0188` when nothing is open (ignored either way).
 - 🟠 Meaning of directory-record fields at offsets `0x04` (packed date/time), `0x08` (extra u32) and `0x4E`/`0x60`/`0x6C` (three NUL-terminated text columns).
 
+## Design notes
+
+Decisions made while building and reviewing the tool (2026-12-13), for whoever changes it next.
+
+- 🪵 **Why Python and `pyusb`.** The project prefers bash, then TypeScript. Neither fits: bash cannot drive a USB bulk pipe, and a Node USB module is native, so it needs the libusb development headers and a compiler. `libftdi1` was not installed on the development machine either. `pyusb` runs on the `libusb-1.0` runtime that almost every Linux system already has, with no root needed to install it.
+- 🪵 **USB reads come in 250 ms slices** (`USB_READ_SLICE_MS` in `src/efi/transport.py`). A bulk IN transfer only ends early on a short packet. A reply whose length on the wire (FTDI status bytes included) is an exact multiple of 64 bytes never sends one, so a single long read would wait out the whole timeout, and the reply would then be thrown away as late. Without the slices, roughly one download in 64 would fail on its last block.
+- 🪵 **Every USB read starts on a 64-byte packet boundary.** The FT245R puts 2 status bytes at the start of each packet, and `strip_ftdi_status()` relies on the boundary to remove them.
+- 🪵 **Reply timeouts count from the last byte received**, capped at 4 times the command timeout (`DEFAULT_REPLY_TIMEOUT_FACTOR` in `src/efi/session.py`). A slow device still finishes, and a device that trickles bytes forever cannot hang the tool.
+- 🪵 **`SIZE` is only a cross-check.** The Windows software sends it but never reads the reply, so its layout is unknown. A wrong guess must not block every download.
+- 🪵 **An unfinished download stays a `.part` file** and is never renamed to the destination, so a partial copy cannot be mistaken for a complete one.
+
 ## Running the tests
 
 Tests run offline against an in-process fake device and mock USB endpoints; no hardware is opened:
