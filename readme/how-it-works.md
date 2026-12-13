@@ -45,7 +45,7 @@ To copy a file:
 
 1. Close any open file.
 2. Select the volume, open the file read-only (`<path>:r`), and ask for its size.
-3. Read 16 KB blocks until a reply has 0 bytes.
+3. Read 16 KB blocks until a reply has 0 bytes or reports end of file.
 4. Close the file.
 
 ## What is still unconfirmed

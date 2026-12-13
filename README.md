@@ -68,6 +68,7 @@ As of 2026-12-14 the tool is complete, passes 283 offline tests, and has never b
 
 - `docs/autocal-v2-file-transfer-spec.md`: the interface specification, the only bridge between the analysis and the code.
 - `cli/README.md`: setup, every option, troubleshooting and the device error codes.
+- [readme/cli-design.md](readme/cli-design.md): for developers. How the code is layered, the USB details a maintainer must not break, fallbacks, exit codes, how the offline tests work, and known limits.
 - `AGENTS.md`: layout, clean-room rules and device safety rules for contributors and coding agents.
 - [readme/how-it-works.md](readme/how-it-works.md): plain-language overview of the USB protocol, how listing and copying work, what is still unconfirmed, and how the protocol was found.
 - [readme/efilive-software.md](readme/efilive-software.md): what is in the EFILive V8.4.94 install: the installer's identity and hash, the programs that matter, the firmware versions shipped and the drivers.

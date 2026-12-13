@@ -204,3 +204,5 @@ uv run --directory cli pytest -v
 ## Licence
 
 Part of EFILibre, licensed AGPL-3.0-or-later. See `LICENSE`.
+
+For developers, `readme/cli-design.md` explains how the code is layered, the USB details a maintainer must not break, and how the offline tests work.
