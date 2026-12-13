@@ -1,0 +1,31 @@
+# Analyst workspace: EFILive's software, never published (AGENTS.md, clean-room rules).
+/re/
+
+# Windows installer and ISO are EFILive's software.
+*.exe
+*.dll
+*.efw
+*.iso
+
+# Python environments and caches.
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+
+# Node.
+node_modules/
+
+# Editor and OS files.
+.DS_Store
+*.swp
+
+# EFILive's copyrighted documentation: link to it, don't republish it.
+docs/EFILive-FlashScan-V2-Serial-Protocol.pdf
+
+# Run logs from tools/ scripts.
+*.log
+
+# Files copied off a device (tunes, logs): the owner's private data.
+*.ctz
+*.efi

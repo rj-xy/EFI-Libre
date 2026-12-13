@@ -1,0 +1,1 @@
+{"execute":"input-send-event","arguments":{"events":[{"type":"btn","data":{"down":@DOWN@,"button":"left"}}]}}

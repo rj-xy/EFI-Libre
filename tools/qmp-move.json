@@ -1,0 +1,1 @@
+{"execute":"input-send-event","arguments":{"events":[{"type":"abs","data":{"axis":"x","value":@X@}},{"type":"abs","data":{"axis":"y","value":@Y@}}]}}

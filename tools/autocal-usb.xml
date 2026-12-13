@@ -1,0 +1,3 @@
+<hostdev mode='subsystem' type='usb' managed='yes'>
+  <source startupPolicy='optional'><vendor id='0x0403'/><product id='0xe4a3'/></source>
+</hostdev>
