@@ -1,7 +1,8 @@
 // Gets the Windows 11 x64 ISO download link from Microsoft's download page
 // by clicking through it in headless Brave, the same as a person would.
 // Usage: node win11-iso-link.mjs ["English (United Kingdom)"]
-// Prints the link on stdout; screenshots go to /tmp/claude-scratch on failure.
+// Prints the link on stdout; on failure saves a screenshot to $EFILIBRE_SHOTS (default /tmp/efilibre).
+import { mkdirSync } from 'node:fs';
 import { chromium } from 'playwright-core';
 
 const lang = process.argv[2] ?? 'English (United Kingdom)';
@@ -39,7 +40,10 @@ try {
   await link.waitFor({ timeout: 60000 });
   console.log(await link.getAttribute('href'));
 } catch (err) {
-  await page.screenshot({ path: '/tmp/claude-scratch/win11-iso-link-fail.png', fullPage: true });
+  const shots = process.env.EFILIBRE_SHOTS ?? '/tmp/efilibre';
+  mkdirSync(shots, { recursive: true });
+  await page.screenshot({ path: `${shots}/win11-iso-link-fail.png`, fullPage: true });
+  console.error(`🪵 screenshot: ${shots}/win11-iso-link-fail.png`);
   const options = await page.locator('#product-languages option').allTextContents().catch(() => []);
   console.error(`🔴 ${err.message}\n--- language options ---\n${JSON.stringify(options)}`);
   process.exitCode = 1;

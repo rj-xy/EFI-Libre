@@ -44,10 +44,17 @@ This is step 1 of the spec's validation plan, and it has not been done yet. It a
 
 | Script | What it does |
 | --- | --- |
-| `vmclick.bash X Y` | Clicks at a pixel in the VM (1280×800) through QMP, then saves a screenshot to `/tmp/claude-scratch/vm-shot.png` |
+| `vmclick.bash X Y` | Clicks at a pixel in the VM (1280×800) through QMP, then saves a screenshot to `/tmp/efilibre/vm-shot.png` (override with `EFILIBRE_SHOTS`) |
 | `vmkey.bash KEY...` | Sends key chords such as `ctrl+alt+delete`, then saves a screenshot |
+| `vmshot.bash` | Saves a screenshot of the VM to `/tmp/efilibre/vm-shot.png` (override with `EFILIBRE_SHOTS`) and prints its path |
 | `autocal-usb.xml` | The libvirt USB passthrough snippet for `0403:e4a3` |
 | `autounattend.xml`, `install-efilive.cmd` | Windows answer file, and the first-logon script that installs EFILive with `/S` |
+
+🟠 Not yet tested, as of 2026-12-14: the screenshot step moved from a hard-coded folder to `/tmp/efilibre`, and has not been run against a running VM since. `vmclick.bash` and `vmkey.bash` use it too. The next time the VM is running, run this once. It should print `/tmp/efilibre/vm-shot.png`, and that image should show the VM's screen. Then delete this note.
+
+```bash
+bash tools/vmshot.bash
+```
 
 ## Gotchas
 
