@@ -9,6 +9,7 @@ EFILibre: free Linux/macOS tools for owners of EFILive devices (FlashScan, AutoC
 | `cli/` | `efi` Python CLI (uv, pyusb, pytest) | 🟢 implementer |
 | `docs/autocal-v2-file-transfer-spec.md` | Interface spec: the only bridge between the two sides | 🟢 both |
 | `docs/EFILive-FlashScan-V2-Serial-Protocol.pdf` | EFILive's public dyno serial protocol; local copy only, git-ignored (EFILive's copyright) | 🟢 both |
+| `readme/` | Pages for people: `how-it-works.md`, `cli-design.md` (for developers), `efilive-software.md`, `windows-vm.md` | 🟢 both |
 | `tools/` | Bash scripts for a Windows 11 VM running EFILive V8, plus USB passthrough | 🟠 analyst |
 | `re/` | Extracted EFILive V8 files, Ghidra projects, decompiler output, notes | 🔴 analyst only |
 
