@@ -102,6 +102,12 @@ uv run --directory cli pytest -v
 | `LICENSE` | AGPL-3.0-or-later |
 | `re/` | 🔴 The analyst's private workspace. Git ignores it, and it is never published |
 
+### TODO
+
+- [ ] GitHub Actions workflow that builds the CLI and runs the offline tests (`uv sync`, `pytest`) on every push and pull request.
+- [ ] GitHub Actions workflow that creates a release (tag, built package, release notes).
+- [ ] An "Install" section in this README with a one-line bash command that installs, updates or uninstalls `efi`.
+
 ## EFILive Products
 
 [Official Products page](https://www.efilive.com/products)
