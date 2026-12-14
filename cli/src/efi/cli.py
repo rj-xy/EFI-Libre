@@ -70,7 +70,7 @@ def _common_options(parser: argparse.ArgumentParser, *, suppress: bool) -> None:
     add("-v", "--verbose", action="store_true", default=False,
         help="print the frame log and protocol events to stderr")
     add("--slot", type=parse_number, metavar="N", default=DEFAULT_SLOT,
-        help="device slot byte, 0-255 (default: %(default)s; AutoCal 7-11, FlashScan 2-6)")
+        help=f"device slot byte, 0-255 (default: {DEFAULT_SLOT}; AutoCal 7-11, FlashScan 2-6)")
     add("--vid", type=parse_number, metavar="ID", default=DEFAULT_VID,
         help="USB vendor ID (default: 0x0403)")
     add("--pid", type=parse_number, metavar="ID", default=DEFAULT_PID,
@@ -84,7 +84,7 @@ def _common_options(parser: argparse.ArgumentParser, *, suppress: bool) -> None:
         help="path strings: none (no trailing 00), nul (trailing 00), or auto (none first, retry "
              "once with 00 on error 0x0183, 0x0184 or 0x0185) (default: auto)")
     add("--block-size", type=parse_number, metavar="BYTES", default=DEFAULT_READ_BLOCK_SIZE,
-        help=f"bytes requested per READ, 1-{MAX_PAYLOAD_LEN} (default: %(default)s)")
+        help=f"bytes requested per READ, 1-{MAX_PAYLOAD_LEN} (default: {DEFAULT_READ_BLOCK_SIZE})")
     add("--timeout", type=parse_number, metavar="MS", default=None,
         help=f"reply timeout for every command in ms, {MIN_TIMEOUT_MS}-{MAX_TIMEOUT_MS} "
              "(default: the spec's per-command value, at least 5000)")

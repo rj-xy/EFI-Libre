@@ -44,6 +44,18 @@ class TestParsing:
                      "--pid", "--header", "--string-mode", "--block-size", "--timeout"):
             assert word in help_text
 
+    @pytest.mark.parametrize("command", ["info", "ls", "get"])
+    def test_subcommand_help_shows_defaults(self, command, capsys) -> None:
+        # Sub-command options default to SUPPRESS, so their help must not use %(default)s:
+        # Python 3.14 rejects it when the option is added, and older versions raise KeyError on --help.
+        with pytest.raises(SystemExit) as exit_info:
+            build_parser().parse_args([command, "--help"])
+        assert exit_info.value.code == 0
+        help_text = capsys.readouterr().out
+        assert "default: 7;" in help_text
+        assert "(default: 16384)" in help_text
+        assert "SUPPRESS" not in help_text
+
     def test_defaults(self) -> None:
         args = build_parser().parse_args(["info"])
         assert (args.slot, args.vid, args.pid) == (7, 0x0403, 0xE4A3)
