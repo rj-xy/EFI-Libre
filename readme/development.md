@@ -58,7 +58,8 @@ uv run --directory cli pytest -v
 | `readme/` | Background reading: status, how the protocol works, how the tool is built, development, the EFILive software and the Windows VM |
 | `tools/` | Bash scripts that build a Windows 11 VM running EFILive V8, pass the AutoCal through to it, and drive it (screenshots, clicks, keys) for USB captures |
 | `AGENTS.md` | Clean-room and device safety rules for contributors and coding agents (`CLAUDE.md` points to it) |
-| `LICENSE` | AGPL-3.0-or-later, with an additional disclaimer at the top |
+| `LICENSE` | AGPL-3.0-or-later, the plain licence text |
+| `DISCLAIMER.md` | Educational-use and no-liability terms, added under AGPL section 7 |
 | `re/` | 🔴 The analyst's private workspace. Git ignores it, and it is never published |
 
 ## Documentation

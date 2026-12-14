@@ -1,7 +1,7 @@
 # EFILibre
 
 > [!CAUTION]
-> **Use EFILibre at your own risk.** It is for educational purposes only. The authors and contributors take no responsibility for any damage to your device or vehicle, or for anything that follows from using the vehicle. Have all work on a car or other vehicle done by a licensed mechanic. See [LICENSE](LICENSE).
+> **Use EFILibre at your own risk.** It is for educational purposes only. The authors and contributors take no responsibility for any damage to your device or vehicle, or for anything that follows from using the vehicle. Have all work on a car or other vehicle done by a licensed mechanic. See [DISCLAIMER.md](DISCLAIMER.md).
 
 EFILibre is free, open-source software for Linux users who own an EFILive device. Today it is one command, `efi`, that lists and downloads the files stored on an **AutoCal V2** over USB, without Windows.
 
@@ -124,6 +124,6 @@ More in [cli/README.md](cli/README.md#troubleshooting). To report a problem, ope
 
 ## Licence
 
-EFILibre is licensed under the [GNU Affero General Public License v3.0 or later](LICENSE) (`AGPL-3.0-or-later`), with the additional disclaimer at the top of the [LICENSE](LICENSE) file. If you share a modified version, or run one as a network service, you must make its source code available under the same licence.
+EFILibre is licensed under the [GNU Affero General Public License v3.0 or later](LICENSE) (`AGPL-3.0-or-later`), with the additional terms in [DISCLAIMER.md](DISCLAIMER.md). If you share a modified version, or run one as a network service, you must make its source code available under the same licence.
 
 EFILive software, firmware and documentation are copyrighted by EFILive Limited and are not part of EFILibre or covered by this licence.
