@@ -5,8 +5,8 @@
 
 EFILibre is free, open-source software for people who own an EFILive device. It lists and downloads the files stored on an **AutoCal V2** over USB, without Windows. It comes in three forms:
 
-- 🟢 **Web app:** open [rj-xy.github.io/EFILibre](https://rj-xy.github.io/EFILibre/) in Chrome, Edge or Brave, plug the AutoCal in and press Connect. Nothing to install.
-- 🟢 **Android app:** an APK on the [Releases page](https://github.com/rj-xy/EFILibre/releases), for phones and tablets with a USB-OTG cable.
+- 🟢 **Web app:** open [rj-xy.github.io/EFI-Libre](https://rj-xy.github.io/EFI-Libre/) in Chrome, Edge or Brave, plug the AutoCal in and press Connect. Nothing to install.
+- 🟢 **Android app:** an APK on the [Releases page](https://github.com/rj-xy/EFI-Libre/releases), for phones and tablets with a USB-OTG cable.
 - 🟢 **Command line:** `efi`, for Linux.
 
 It is read-only: it cannot tune, flash, log, delete or change anything on the device. It is not a replacement for the official EFILive software, and it is an independent project, not made or endorsed by EFILive Limited.
@@ -16,7 +16,7 @@ It is read-only: it cannot tune, flash, log, delete or change anything on the de
 
 ## Web app
 
-1. Open [rj-xy.github.io/EFILibre](https://rj-xy.github.io/EFILibre/) in Chrome, Edge, Brave or Opera. Firefox and Safari cannot reach USB devices.
+1. Open [rj-xy.github.io/EFI-Libre](https://rj-xy.github.io/EFI-Libre/) in Chrome, Edge, Brave or Opera. Firefox and Safari cannot reach USB devices.
 2. Plug the AutoCal in by USB and press **Connect AutoCal**. The browser asks which device to allow.
 3. Pick a folder (Scan, Tune, Trace, Config) and tap a file to download it.
 
@@ -29,7 +29,7 @@ It is read-only: it cannot tune, flash, log, delete or change anything on the de
 
 ## Android app
 
-1. On your phone, download `efilibre-<version>-arm64.apk` from the latest [release](https://github.com/rj-xy/EFILibre/releases/latest). It runs on 64-bit ARM phones and tablets, which is almost all of them.
+1. On your phone, download `efilibre-<version>-arm64.apk` from the latest [release](https://github.com/rj-xy/EFI-Libre/releases/latest). It runs on 64-bit ARM phones and tablets, which is almost all of them.
 2. Open it and allow installing from your browser when Android asks.
 3. Plug the AutoCal in with a USB-OTG cable or adapter, open EFILibre and press **Connect AutoCal**. Downloaded files go to `Downloads/EFILibre`.
 
@@ -51,7 +51,7 @@ Linux only. 🟠 macOS is not tested or supported, but contributions are welcome
 2. Install `efi`. The installer also adds a udev rule so your account can open the AutoCal without `sudo`, so it may ask for your password:
 
    ```bash
-   curl -fsSL https://github.com/rj-xy/EFILibre/releases/latest/download/install.bash | bash
+   curl -fsSL https://github.com/rj-xy/EFI-Libre/releases/latest/download/install.bash | bash
    ```
 
 3. Unplug and replug the AutoCal, then check that it answers:
@@ -67,13 +67,13 @@ Linux only. 🟠 macOS is not tested or supported, but contributions are welcome
 Run the installer again. It replaces `efi` with the latest release:
 
 ```bash
-curl -fsSL https://github.com/rj-xy/EFILibre/releases/latest/download/install.bash | bash
+curl -fsSL https://github.com/rj-xy/EFI-Libre/releases/latest/download/install.bash | bash
 ```
 
-To install a particular release instead, for example to go back to an earlier one, pick it from the [Releases page](https://github.com/rj-xy/EFILibre/releases):
+To install a particular release instead, for example to go back to an earlier one, pick it from the [Releases page](https://github.com/rj-xy/EFI-Libre/releases):
 
 ```bash
-curl -fsSL https://github.com/rj-xy/EFILibre/releases/latest/download/install.bash | bash -s -- --version 1.0.4
+curl -fsSL https://github.com/rj-xy/EFI-Libre/releases/latest/download/install.bash | bash -s -- --version 1.0.4
 ```
 
 ## Uninstall
@@ -81,7 +81,7 @@ curl -fsSL https://github.com/rj-xy/EFILibre/releases/latest/download/install.ba
 This removes the `efi` command and the udev rule. Files you copied off the device stay where you saved them.
 
 ```bash
-curl -fsSL https://github.com/rj-xy/EFILibre/releases/latest/download/install.bash | bash -s -- uninstall
+curl -fsSL https://github.com/rj-xy/EFI-Libre/releases/latest/download/install.bash | bash -s -- uninstall
 ```
 
 ## Usage
@@ -139,7 +139,7 @@ The folders on an AutoCal V2 are `\EFILive\Scan` (data logs), `\EFILive\Tune`, `
 - 🔴 **Permission denied:** run the installer again so it adds the udev rule, then unplug and replug the AutoCal.
 - 🔴 **The device is busy:** close any other program or virtual machine that is using the AutoCal. It can only be used by one at a time.
 
-More in [cli/README.md](cli/README.md#troubleshooting). To report a problem, open an [issue](https://github.com/rj-xy/EFILibre/issues) and attach the log from `--verbose --log`.
+More in [cli/README.md](cli/README.md#troubleshooting). To report a problem, open an [issue](https://github.com/rj-xy/EFI-Libre/issues) and attach the log from `--verbose --log`.
 
 ## More documentation
 
