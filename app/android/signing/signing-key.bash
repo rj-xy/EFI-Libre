@@ -20,7 +20,7 @@ echo "🪵 log: $log"
 repo="$(cd "$dir/../../.." && pwd)"
 sops_rel="app/android/signing/release-keystore.sops.yaml"
 sops_file="$repo/$sops_rel"
-gh_repo="rj-xy/EFILibre"
+gh_repo="rj-xy/EFI-Libre"
 alias_name="efilibre"
 
 fail() {

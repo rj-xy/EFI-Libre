@@ -6,7 +6,7 @@ Written 2026-12-14 for developers. How the Flutter app in `app/` is built, teste
 
 One Flutter codebase, two targets:
 
-- 🟢 **Web:** a single-page app on GitHub Pages (<https://rj-xy.github.io/EFILibre/>) that reaches the AutoCal through WebUSB. Chromium browsers only (Chrome, Edge, Brave, Opera).
+- 🟢 **Web:** a single-page app on GitHub Pages (<https://rj-xy.github.io/EFI-Libre/>) that reaches the AutoCal through WebUSB. Chromium browsers only (Chrome, Edge, Brave, Opera).
 - 🟢 **Android:** an arm64 APK that uses the Android USB host API through a USB-OTG cable.
 
 It does what the CLI does: identify the device, list folders and download files. It is read-only in the same way.
@@ -73,4 +73,4 @@ bash app/android/signing/signing-key.bash
 
 ### GitHub Pages
 
-Pages is set to deploy from GitHub Actions, and the `github-pages` environment allows the `main` and `staging` branches. The web build uses `--base-href /EFILibre/`.
+Pages is set to deploy from GitHub Actions, and the `github-pages` environment allows the `main` and `staging` branches. The web build uses `--base-href /EFI-Libre/`.

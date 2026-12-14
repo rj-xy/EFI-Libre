@@ -30,3 +30,5 @@ docs/EFILive AutoCal Info For End Users.pdf
 # Files copied off a device (tunes, logs): the owner's private data.
 *.ctz
 *.efi
+# Except the public sample tunes in samples/ (see samples/README.md).
+!samples/*.ctz
