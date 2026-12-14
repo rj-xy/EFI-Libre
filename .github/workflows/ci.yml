@@ -76,7 +76,7 @@ jobs:
       - name: Unit, integration and widget tests
         run: flutter test
       - name: Build web app for GitHub Pages
-        run: flutter build web --release --base-href /EFILibre/ --dart-define=APP_VERSION="${VERSION:-dev}"
+        run: flutter build web --release --base-href /EFILibre/ --build-name "${VERSION:-0.0.0}" --dart-define=APP_VERSION="${VERSION:-dev}"
       - uses: actions/upload-artifact@v7
         with:
           name: web
