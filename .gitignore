@@ -22,6 +22,7 @@ node_modules/
 
 # EFILive's copyrighted documentation: link to it, don't republish it.
 docs/EFILive-FlashScan-V2-Serial-Protocol.pdf
+docs/EFILive AutoCal Info For End Users.pdf
 
 # Run logs from tools/ scripts.
 *.log
