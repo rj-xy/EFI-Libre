@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- EFILive AutoCal V2: FTDI vendor 0x0403 (1027), product 0xE4A3 (58531). -->
+<resources>
+    <usb-device vendor-id="1027" product-id="58531" />
+</resources>
