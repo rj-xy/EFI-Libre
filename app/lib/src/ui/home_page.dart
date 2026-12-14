@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../app_info.dart';
 import '../core/protocol.dart';
@@ -31,6 +32,12 @@ class _HomePageState extends State<HomePage> {
         appBar: AppBar(
           title: const Text('EFILibre'),
           actions: [
+            IconButton(
+              key: const Key('source-link'),
+              tooltip: 'Source code on GitHub',
+              icon: const Icon(Icons.code),
+              onPressed: () => launchUrl(Uri.parse(sourceUrl), mode: LaunchMode.externalApplication),
+            ),
             IconButton(
               tooltip: 'About and disclaimer',
               icon: const Icon(Icons.info_outline),

@@ -127,6 +127,12 @@ void main() {
     expect(find.byKey(const Key('entry-stock.ctz')), findsOneWidget);
   });
 
+  testWidgets('the app bar links to the source on GitHub', (tester) async {
+    final (controller, _) = fakeApp();
+    await startApp(tester, controller);
+    expect(find.byTooltip('Source code on GitHub'), findsOneWidget);
+  });
+
   testWidgets('no device selected is a note, not an error', (tester) async {
     final (controller, _) = fakeApp(plugged: false);
     await startApp(tester, controller);
