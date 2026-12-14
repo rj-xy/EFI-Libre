@@ -1,4 +1,5 @@
-# Publish a GitHub Release on every push to main.
+# Publish a release on every push to main: a GitHub Release (CLI wheel and
+# sdist, install.bash, udev rule, Android arm64 APK) and the web app on GitHub Pages.
 # Version: the latest vX.Y.Z tag with patch + 1, starting at v1.0.0 (.github/scripts/next-version.bash).
 name: Release
 
@@ -15,35 +16,72 @@ permissions:
   contents: read
 
 jobs:
-  ci:
-    uses: ./.github/workflows/ci.yml
-
-  release:
-    needs: ci
+  version:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
+    outputs:
+      version: ${{ steps.version.outputs.version }}
     steps:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - uses: astral-sh/setup-uv@v10.4.2
       - name: Work out the version
         id: version
         run: echo "version=$(.github/scripts/next-version.bash)" >> "$GITHUB_OUTPUT"
+
+  ci:
+    needs: version
+    uses: ./.github/workflows/ci.yml
+    with:
+      version: ${{ needs.version.outputs.version }}
+    secrets: inherit
+
+  release:
+    needs: [version, ci]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      VERSION: ${{ needs.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - uses: actions/download-artifact@v8
+        with:
+          name: apk
+          path: dist
       - name: Build wheel and sdist
         run: |
-          uv version --directory cli --frozen "${{ steps.version.outputs.version }}"
+          uv version --directory cli --frozen "$VERSION"
           uv build --directory cli --out-dir "$GITHUB_WORKSPACE/dist"
           cp cli/70-autocal-v2.rules install.bash dist/
           ls -l dist
       - name: Create the release
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: v${{ steps.version.outputs.version }}
         run: |
-          gh release create "$TAG" dist/* \
+          gh release create "v$VERSION" dist/* \
             --target "$GITHUB_SHA" \
-            --title "$TAG" \
+            --title "v$VERSION" \
             --generate-notes \
             --latest
+
+  pages:
+    needs: release
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: web
+          path: web
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: web
+      - id: deploy
+        uses: actions/deploy-pages@v5
