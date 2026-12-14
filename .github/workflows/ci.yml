@@ -1,0 +1,48 @@
+# Build the efi package and run the offline tests (no hardware).
+# Runs on every push except to main (the release workflow calls it there) and on every pull request.
+name: CI
+
+on:
+  push:
+    branches-ignore: [main]
+  pull_request:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test (Python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.12", "3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install dependencies
+        run: uv sync --directory cli --locked
+      - name: Run offline tests
+        run: uv run --directory cli pytest -v
+      - name: Smoke-test the command
+        run: |
+          uv run --directory cli efi --version
+          uv run --directory cli efi --dry-run info
+
+  build:
+    name: Build package
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - name: Build wheel and sdist
+        run: uv build --directory cli --out-dir "$GITHUB_WORKSPACE/dist"
+      - name: Install the wheel and run it
+        run: |
+          uv tool install dist/*.whl
+          efi --version
