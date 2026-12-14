@@ -1,6 +1,6 @@
 # Publish a release on every push to main: a GitHub Release (CLI wheel and
 # sdist, install.bash, udev rule, Android arm64 APK) and the web app on GitHub Pages.
-# Version: the latest vX.Y.Z tag with patch + 1, starting at v1.0.0 (.github/scripts/next-version.bash).
+# Version: the latest vX.Y.Z tag with patch + 1, starting at the version in cli/pyproject.toml (.github/scripts/next-version.bash).
 name: Release
 
 on:

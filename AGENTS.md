@@ -42,7 +42,7 @@ uv run --directory cli efi --dry-run info
 (cd app && flutter run -d chrome)       # web app locally
 ```
 
-Branches: work lands on `staging` (default). Merging `staging` into `main` publishes a GitHub Release (`v1.0.0`, then the patch number + 1 each time); see `readme/development.md`.
+Branches: work lands on `staging` (default). Merging `staging` into `main` publishes a GitHub Release (`v1.0.4` first, then the patch number + 1 each time); see `readme/development.md`.
 
 ## Conventions
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Print the next release version (no leading "v").
-# Rule: the latest vX.Y.Z tag with its patch number + 1, starting at 1.0.0.
+# Rule: the latest vX.Y.Z tag with its patch number + 1, starting at the version in cli/pyproject.toml.
 # To start a new minor or major series, raise `version` in cli/pyproject.toml:
 # when it is higher than that, it wins (for example 1.1.0 after v1.0.7).
 set -euo pipefail

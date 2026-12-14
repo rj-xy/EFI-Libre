@@ -1,6 +1,6 @@
 [project]
 name = "efi-cli"
-version = "1.0.0"
+version = "1.0.4"
 description = "Read-only Linux CLI that lists and downloads files from an EFILive AutoCal V2 over USB (educational, use at your own risk)"
 readme = "README.md"
 requires-python = ">=3.11"

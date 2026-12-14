@@ -41,7 +41,7 @@ uv run --directory cli pytest -v
 - 🟢 `.github/workflows/ci.yml` runs the tests on Python 3.11 to 3.14, builds the package and installs the wheel, on every push (except to `main`) and every pull request.
 - 🟢 `.github/workflows/release.yml` runs on every push to `main`: it runs CI, then publishes a GitHub Release with the wheel, the sdist, `install.bash`, the udev rule and the Android APK, and deploys the web app to GitHub Pages. The app side is described in [app.md](app.md).
 - 🟢 Branches: work lands on `staging` (the default branch). Merging `staging` into `main` publishes a release.
-- 🟢 Versions: the first release is `v1.0.0`, and each release after it raises the last number by one (`v1.0.1`, `v1.0.2`, …). `.github/scripts/next-version.bash` works this out from the git tags. To start a new series, raise `version` in `cli/pyproject.toml` (for example to `1.1.0`); when it is higher than the next patch number, it wins. The release build stamps the version into the package, so `efi --version` shows it.
+- 🟢 Versions: the first release is `v1.0.4` (GitHub keeps tags v1.0.0 to v1.0.3 reserved: the repo uses immutable releases, so a tag name can never be reused), and each release after it raises the last number by one (`v1.0.5`, `v1.0.6`, …). `.github/scripts/next-version.bash` works this out from the git tags. To start a new series, raise `version` in `cli/pyproject.toml` (for example to `1.1.0`); when it is higher than the next patch number, it wins. The release build stamps the version into the package, so `efi --version` shows it.
 
 ## macOS
 

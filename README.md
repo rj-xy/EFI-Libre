@@ -73,7 +73,7 @@ curl -fsSL https://github.com/rj-xy/EFILibre/releases/latest/download/install.ba
 To install a particular release instead, for example to go back to an earlier one, pick it from the [Releases page](https://github.com/rj-xy/EFILibre/releases):
 
 ```bash
-curl -fsSL https://github.com/rj-xy/EFILibre/releases/latest/download/install.bash | bash -s -- --version 1.0.0
+curl -fsSL https://github.com/rj-xy/EFILibre/releases/latest/download/install.bash | bash -s -- --version 1.0.4
 ```
 
 ## Uninstall
