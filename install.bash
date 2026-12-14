@@ -66,7 +66,10 @@ then open a new terminal and run this installer again"
   uv tool install --force --python '>=3.11' "$package @ $base/$wheel" || fail "uv could not install $base/$wheel"
   echo "🟢 installed: $(uv tool dir --bin)/efi"
 
-  if ! ldconfig -p 2>/dev/null | grep -q 'libusb-1.0'; then
+  # Save the list first: under pipefail, `ldconfig -p | grep -q` can fail when grep exits early.
+  local libs
+  libs="$(PATH="$PATH:/sbin:/usr/sbin" ldconfig -p 2>/dev/null || true)"
+  if [[ "$(uname -s)" == Linux && "$libs" != *libusb-1.0* ]]; then
     echo "🟠 libusb-1.0 not found. Install it: sudo apt install libusb-1.0-0 (Debian/Ubuntu) or sudo dnf install libusb1 (Fedora)"
   fi
 
