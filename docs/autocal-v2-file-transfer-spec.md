@@ -273,7 +273,7 @@ Nothing below has been seen on a real device. Each answer appears in a frame log
 1. Analyst records USB traffic (Linux `usbmon` + Wireshark) while EFILive V8 Explorer in the Windows VM copies one file off the owner's AutoCal. The recording confirms or corrects every value above.
 2. Implementer's tool lists the same files and downloads the same file; the two copies must match byte for byte (`sha256sum`).
 3. A frame log from the Linux tool answers the same questions without the VM: it prints every request and reply frame in hex, so its `PING_SELF`, `GETMODEL`, `GETAPPVER`, `FINDFIRST` and `OPEN` exchanges show which header, slot byte and string form the device accepts. Those are read-only commands.
-4. Procedure for the first run (2026-12-14, not done yet). Install the udev rule from `cli/70-autocal-v2.rules` (needs `sudo`). Plug the AutoCal into the laptop without passing it through to the Windows VM. Then run, in this order from the root of the EFILibre checkout, each with `--verbose --log <file>`:
+4. Procedure for the first run (2026-12-14, not done yet). Install the udev rule from `cli/70-autocal-v2.rules` (needs `sudo`). Plug the AutoCal into the laptop without passing it through to the Windows VM. Then run, in this order from the root of the EFI Libre checkout, each with `--verbose --log <file>`:
 
 ```bash
 uv run --directory cli efi --verbose --log /tmp/efi-info.log info

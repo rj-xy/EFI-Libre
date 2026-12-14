@@ -3,13 +3,13 @@ import 'package:flutter/material.dart';
 import '../app_info.dart';
 
 /// Same terms as DISCLAIMER.md in the repository.
-const disclaimerText = '''EFILibre is provided for educational purposes only. It is not made, endorsed or supported by EFILive Limited.
+const disclaimerText = '''EFI Libre is provided for educational purposes only. It is not made, endorsed or supported by EFILive Limited.
 
-You use EFILibre entirely at your own risk. To the maximum extent permitted by law, the authors and contributors accept no responsibility or liability for any loss or damage of any kind, including damage to an EFILive device or any other device, damage to a vehicle or any of its parts, loss of data, injury or death, and any consequence of driving or otherwise using a vehicle.
+You use EFI Libre entirely at your own risk. To the maximum extent permitted by law, the authors and contributors accept no responsibility or liability for any loss or damage of any kind, including damage to an EFILive device or any other device, damage to a vehicle or any of its parts, loss of data, injury or death, and any consequence of driving or otherwise using a vehicle.
 
 Have all work on a car or other vehicle, including tuning, flashing, diagnostics and repairs, done by a licensed mechanic.
 
-EFILibre is read-only: it can only list and copy files off an AutoCal V2. It has not yet been tested on a real device.''';
+EFI Libre is read-only: it can only list and copy files off an AutoCal V2. It has not yet been tested on a real device.''';
 
 bool _acceptedThisSession = false;
 

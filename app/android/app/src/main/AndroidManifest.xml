@@ -2,7 +2,7 @@
     <!-- USB host: talk to the AutoCal V2 over USB-OTG. -->
     <uses-feature android:name="android.hardware.usb.host" android:required="true" />
     <application
-        android:label="EFILibre"
+        android:label="EFI Libre"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
@@ -26,7 +26,7 @@
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
-            <!-- Offer to open EFILibre when an AutoCal V2 is plugged in. -->
+            <!-- Offer to open EFI Libre when an AutoCal V2 is plugged in. -->
             <intent-filter>
                 <action android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED" />
             </intent-filter>

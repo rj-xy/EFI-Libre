@@ -1,6 +1,6 @@
-# The EFILibre app (web and Android)
+# The EFI Libre app (web and Android)
 
-Written 2026-12-14 for developers. How the Flutter app in `app/` is built, tested and released. Every command runs from the root of the EFILibre checkout. The clean-room and device safety rules in `AGENTS.md` apply to the app exactly as they do to the CLI.
+Written 2026-12-14 for developers. How the Flutter app in `app/` is built, tested and released. Every command runs from the root of the EFI Libre checkout. The clean-room and device safety rules in `AGENTS.md` apply to the app exactly as they do to the CLI.
 
 ## What it is
 

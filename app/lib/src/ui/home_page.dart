@@ -30,7 +30,7 @@ class _HomePageState extends State<HomePage> {
       listenable: c,
       builder: (context, _) => Scaffold(
         appBar: AppBar(
-          title: const Text('EFILibre'),
+          title: const Text('EFI Libre'),
           actions: [
             IconButton(
               key: const Key('source-link'),
@@ -64,7 +64,7 @@ class _HomePageState extends State<HomePage> {
                   _LogCard(controller: c),
                   const SizedBox(height: 8),
                   Text(
-                    'EFILibre $appVersion · AGPL-3.0-or-later · not made or endorsed by EFILive Limited',
+                    'EFI Libre $appVersion · AGPL-3.0-or-later · not made or endorsed by EFILive Limited',
                     textAlign: TextAlign.center,
                     style: Theme.of(context).textTheme.bodySmall,
                   ),

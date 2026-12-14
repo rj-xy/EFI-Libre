@@ -2,7 +2,7 @@
 
 Written 2026-12-14. Five EFILive tune files (`.ctz`), downloaded from public forum posts to look at real files of the kind an AutoCal stores in `\EFILive\Tune`. They are third-party files. `.gitignore` keeps `*.ctz` out of git everywhere except this folder.
 
-They are **data only**: never flash them to a vehicle (see [DISCLAIMER.md](../DISCLAIMER.md)). EFILibre copies `.ctz` files byte for byte and never decodes them; the notes below come from looking at these files, not from EFILive's software.
+They are **data only**: never flash them to a vehicle (see [DISCLAIMER.md](../DISCLAIMER.md)). EFI Libre copies `.ctz` files byte for byte and never decodes them; the notes below come from looking at these files, not from EFILive's software.
 
 VINs and FlashScan serials are cut short in this README (`…`). The files themselves hold them in full, as their owners posted them.
 
@@ -121,9 +121,9 @@ First, a chi-square test over 1 MB from the middle of each file checks how evenl
 
 ### Stopping here
 
-What isn't decoded, and won't be: the `12 × block count` block table (assumed), how the 1,024-byte pad and per-block slopes are derived, and the exact decompression rules. Going further would mean building a `.ctz` decoder that strips tuner protection from locked files (`Read=0`, `Modify=0`). That is out of scope: EFILibre copies `.ctz` files byte for byte and never decodes them ([the spec's Scope](../docs/autocal-v2-file-transfer-spec.md#scope)).
+What isn't decoded, and won't be: the `12 × block count` block table (assumed), how the 1,024-byte pad and per-block slopes are derived, and the exact decompression rules. Going further would mean building a `.ctz` decoder that strips tuner protection from locked files (`Read=0`, `Modify=0`). That is out of scope: EFI Libre copies `.ctz` files byte for byte and never decodes them ([the spec's Scope](../docs/autocal-v2-file-transfer-spec.md#scope)).
 
-## Use in EFILibre
+## Use in EFI Libre
 
 - 🟢 Realistic test files: real sizes (0.5 to 3.6 MB) and real headers, for checking that a `get` writes the whole file and for any future file-type check.
 - 🔴 Not a substitute for the real test: comparing `efi get` with EFILive Explorer's copy of the same file from your own AutoCal ([readme/status.md](../readme/status.md)).

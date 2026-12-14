@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Create, back up and install the Android release signing key for EFILibre.
+# Create, back up and install the Android release signing key for EFI Libre.
 #
 #   bash app/android/signing/signing-key.bash
 #

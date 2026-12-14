@@ -1,6 +1,6 @@
 # Windows VM with EFILive V8, and USB capture
 
-Written 2026-12-14. A Windows 11 VM on the Linux laptop runs the official EFILive software. Use it to check the `efi` tool against a real copy, and to record the USB traffic of the official software. The scripts are in `tools/` (run them from the root of the EFILibre checkout), and each one logs to a timestamped file next to itself.
+Written 2026-12-14. A Windows 11 VM on the Linux laptop runs the official EFILive software. Use it to check the `efi` tool against a real copy, and to record the USB traffic of the official software. The scripts are in `tools/` (run them from the root of the EFI Libre checkout), and each one logs to a timestamped file next to itself.
 
 ## Set up the VM (once)
 

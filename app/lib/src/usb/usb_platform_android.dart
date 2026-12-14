@@ -19,7 +19,7 @@ class AndroidUsbPlatform implements UsbPlatform {
 
   @override
   String get unsupportedReason =>
-      isSupported ? '' : 'This build of EFILibre only supports Android and the web.';
+      isSupported ? '' : 'This build of EFI Libre only supports Android and the web.';
 
   @override
   Future<UsbLink?> requestDevice() async {

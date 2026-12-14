@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Install, update or uninstall the EFILibre `efi` command.
+# Install, update or uninstall the EFI Libre `efi` command.
 #
 #   curl -fsSL https://github.com/rj-xy/efi-libre/releases/latest/download/install.bash | bash
 #   curl -fsSL https://github.com/rj-xy/efi-libre/releases/latest/download/install.bash | bash -s -- uninstall
@@ -8,7 +8,7 @@
 # Options:  --version X.Y.Z  install that release instead of the latest
 #           --no-udev        skip the Linux udev rule (no sudo)
 #
-# EFILibre is for educational purposes only. Use it at your own risk: see the README and LICENSE.
+# EFI Libre is for educational purposes only. Use it at your own risk: see the README and LICENSE.
 set -euo pipefail
 
 repo="rj-xy/efi-libre"
@@ -46,7 +46,7 @@ main() {
 }
 
 do_install() {
-  echo "🌱 installing the EFILibre efi command"
+  echo "🌱 installing the EFI Libre efi command"
   command -v curl >/dev/null || fail "curl is missing: install it with your package manager"
   command -v uv >/dev/null || fail "uv is missing: install it first with
     curl -LsSf https://astral.sh/uv/install.sh | sh
@@ -102,7 +102,7 @@ install_udev_rule() {
 }
 
 do_uninstall() {
-  echo "🌱 uninstalling the EFILibre efi command"
+  echo "🌱 uninstalling the EFI Libre efi command"
   if command -v uv >/dev/null && uv tool list 2>/dev/null | grep -q "^$package "; then
     uv tool uninstall "$package"
     echo "🟢 removed the efi command"

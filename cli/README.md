@@ -12,7 +12,7 @@ Status on 2026-12-14: 🟢 complete, 286 offline tests pass. 🟠 It has never b
 
 Requires Python 3.11+, `uv` and the system `libusb-1.0` runtime library. `pyusb` is pure Python, so no compiler or development headers are needed.
 
-Paths in this file are relative to the root of the EFILibre checkout, and commands run from there.
+Paths in this file are relative to the root of the EFI Libre checkout, and commands run from there.
 
 1. Create the virtual environment and install dependencies inside `cli`:
 
@@ -205,6 +205,6 @@ uv run --directory cli pytest -v
 
 ## Licence
 
-Part of EFILibre, licensed AGPL-3.0-or-later. See `LICENSE`.
+Part of EFI Libre, licensed AGPL-3.0-or-later. See `LICENSE`.
 
 For developers, `readme/cli-design.md` explains how the code is layered, the USB details a maintainer must not break, and how the offline tests work.

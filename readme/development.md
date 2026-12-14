@@ -1,6 +1,6 @@
 # Development
 
-Written 2026-12-14 for contributors. How to run `efi` from a checkout, test it, release it, and where things live. Every command runs from the root of the EFILibre checkout. Read `AGENTS.md` first: it has the clean-room and device safety rules every change must follow.
+Written 2026-12-14 for contributors. How to run `efi` from a checkout, test it, release it, and where things live. Every command runs from the root of the EFI Libre checkout. Read `AGENTS.md` first: it has the clean-room and device safety rules every change must follow.
 
 ## Clean-room
 
@@ -52,7 +52,7 @@ uv run --directory cli pytest -v
 | Path | What is in it |
 | --- | --- |
 | `cli/` | The `efi` tool: Python package in `src/efi/`, offline tests in `tests/`, the udev rule `70-autocal-v2.rules`, and `README.md` with every option |
-| `app/` | The EFILibre Flutter app for the web and Android ([app.md](app.md)) |
+| `app/` | The EFI Libre Flutter app for the web and Android ([app.md](app.md)) |
 | `install.bash` | End-user installer: installs, updates or uninstalls `efi` and the udev rule. Published with each release |
 | `.github/` | CI and release workflows, and the script that works out the next version |
 | `docs/` | `autocal-v2-file-transfer-spec.md`, the interface specification the tool is written from |

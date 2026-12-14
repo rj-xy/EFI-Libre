@@ -1,4 +1,4 @@
-# Build and test the efi CLI and the EFILibre app (no hardware).
+# Build and test the efi CLI and the EFI Libre app (no hardware).
 # Runs on every push except to main (the release workflow calls it there, with
 # the release version) and on every pull request.
 name: CI

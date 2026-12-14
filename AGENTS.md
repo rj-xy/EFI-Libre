@@ -1,13 +1,13 @@
 # Agent instructions
 
-EFILibre: free Linux/macOS tools for owners of EFILive devices (FlashScan, AutoCal). Today it is one read-only CLI that lists and downloads files from an AutoCal V2 over USB. See `README.md`.
+EFI Libre: free Linux/macOS tools for owners of EFILive devices (FlashScan, AutoCal). Today it is one read-only CLI that lists and downloads files from an AutoCal V2 over USB. See `README.md`.
 
 ## Layout
 
 | Path | What it is | Side |
 | --- | --- | --- |
 | `cli/` | `efi` Python CLI (uv, pyusb, pytest) | 🟢 implementer |
-| `app/` | EFILibre Flutter app for the web (WebUSB) and Android: Dart port of the CLI core in `lib/src/core/` | 🟢 implementer |
+| `app/` | EFI Libre Flutter app for the web (WebUSB) and Android: Dart port of the CLI core in `lib/src/core/` | 🟢 implementer |
 | `install.bash` | End-user installer (install, update, uninstall), published with each release | 🟢 implementer |
 | `.github/` | CI and release workflows; `scripts/next-version.bash` works out the next `vX.Y.Z` | 🟢 implementer |
 | `docs/autocal-v2-file-transfer-spec.md` | Interface spec: the only bridge between the two sides | 🟢 both |

@@ -1,9 +1,9 @@
-# EFILibre
+# EFI Libre
 
 > [!CAUTION]
-> **Use EFILibre at your own risk.** It is for educational purposes only. The authors and contributors take no responsibility for any damage to your device or vehicle, or for anything that follows from using the vehicle. Have all work on a car or other vehicle done by a licensed mechanic. See [DISCLAIMER.md](DISCLAIMER.md).
+> **Use EFI Libre at your own risk.** It is for educational purposes only. The authors and contributors take no responsibility for any damage to your device or vehicle, or for anything that follows from using the vehicle. Have all work on a car or other vehicle done by a licensed mechanic. See [DISCLAIMER.md](DISCLAIMER.md).
 
-EFILibre is free, open-source software for people who own an EFILive device. It lists and downloads the files stored on an **AutoCal V2** over USB, without Windows. It comes in three forms:
+EFI Libre is free, open-source software for people who own an EFILive device. It lists and downloads the files stored on an **AutoCal V2** over USB, without Windows. It comes in three forms:
 
 - 🟢 **Web app:** open [rj-xy.github.io/efi-libre](https://rj-xy.github.io/efi-libre/) in Chrome, Edge or Brave, plug the AutoCal in and press Connect. Nothing to install.
 - 🟢 **Android app:** an APK on the [Releases page](https://github.com/rj-xy/efi-libre/releases), for phones and tablets with a USB-OTG cable.
@@ -31,9 +31,9 @@ It is read-only: it cannot tune, flash, log, delete or change anything on the de
 
 1. On your phone, download `efilibre-<version>-arm64.apk` from the latest [release](https://github.com/rj-xy/efi-libre/releases/latest). It runs on 64-bit ARM phones and tablets, which is almost all of them.
 2. Open it and allow installing from your browser when Android asks.
-3. Plug the AutoCal in with a USB-OTG cable or adapter, open EFILibre and press **Connect AutoCal**. Downloaded files go to `Downloads/EFILibre`.
+3. Plug the AutoCal in with a USB-OTG cable or adapter, open EFI Libre and press **Connect AutoCal**. Downloaded files go to `Downloads/EFILibre`.
 
-To update, install the newer APK over the old one. To uninstall, long-press the EFILibre icon and choose Uninstall.
+To update, install the newer APK over the old one. To uninstall, long-press the EFI Libre icon and choose Uninstall.
 
 ## Install
 
@@ -153,6 +153,6 @@ More in [cli/README.md](cli/README.md#troubleshooting). To report a problem, ope
 
 ## Licence
 
-EFILibre is licensed under the [GNU Affero General Public License v3.0 or later](LICENSE) (`AGPL-3.0-or-later`), with the additional terms in [DISCLAIMER.md](DISCLAIMER.md). If you share a modified version, or run one as a network service, you must make its source code available under the same licence.
+EFI Libre is licensed under the [GNU Affero General Public License v3.0 or later](LICENSE) (`AGPL-3.0-or-later`), with the additional terms in [DISCLAIMER.md](DISCLAIMER.md). If you share a modified version, or run one as a network service, you must make its source code available under the same licence.
 
-EFILive software, firmware and documentation are copyrighted by EFILive Limited and are not part of EFILibre or covered by this licence.
+EFILive software, firmware and documentation are copyrighted by EFILive Limited and are not part of EFI Libre or covered by this licence.

@@ -1,6 +1,6 @@
 # How the `efi` tool is built
 
-Written 2026-12-14 for developers. It describes the code in `cli/`, why it is the way it is, and what a maintainer must not break. Protocol facts live in the spec, which wins wherever the two differ. Every command below runs from the root of the EFILibre checkout.
+Written 2026-12-14 for developers. It describes the code in `cli/`, why it is the way it is, and what a maintainer must not break. Protocol facts live in the spec, which wins wherever the two differ. Every command below runs from the root of the EFI Libre checkout.
 
 ## Layers
 
