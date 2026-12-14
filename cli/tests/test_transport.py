@@ -215,9 +215,9 @@ class TestOpenSequence:
             assert transport.describe()["serial"] == "AAA"
 
     def test_other_products_do_not_match(self) -> None:
-        efi = MockDevice(serial="AAA", address=1)
+        acv2 = MockDevice(serial="AAA", address=1)
         flashscan = MockDevice(pid=0xE4A1, serial="CCC", product="EFILive FlashScan V2", address=3)
-        core, util = make_usb([flashscan, efi])
+        core, util = make_usb([flashscan, acv2])
         with FtdiUsbTransport(usb_modules=(core, util)) as transport:  # default PID is the AutoCal
             assert transport.describe()["serial"] == "AAA"
         with FtdiUsbTransport(usb_modules=(core, util), pid=0xE4A1, product_desc=None) as transport:

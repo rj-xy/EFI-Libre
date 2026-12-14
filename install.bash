@@ -46,7 +46,7 @@ main() {
 }
 
 do_install() {
-  echo "🌱 installing EFILibre efi"
+  echo "🌱 installing the EFILibre efi command"
   command -v curl >/dev/null || fail "curl is missing: install it with your package manager"
   command -v uv >/dev/null || fail "uv is missing: install it first with
     curl -LsSf https://astral.sh/uv/install.sh | sh
@@ -102,7 +102,7 @@ install_udev_rule() {
 }
 
 do_uninstall() {
-  echo "🌱 uninstalling EFILibre efi"
+  echo "🌱 uninstalling the EFILibre efi command"
   if command -v uv >/dev/null && uv tool list 2>/dev/null | grep -q "^$package "; then
     uv tool uninstall "$package"
     echo "🟢 removed the efi command"
