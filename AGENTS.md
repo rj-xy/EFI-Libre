@@ -7,9 +7,11 @@ EFILibre: free Linux/macOS tools for owners of EFILive devices (FlashScan, AutoC
 | Path | What it is | Side |
 | --- | --- | --- |
 | `cli/` | `efi` Python CLI (uv, pyusb, pytest) | 🟢 implementer |
+| `install.bash` | End-user installer (install, update, uninstall), published with each release | 🟢 implementer |
+| `.github/` | CI and release workflows; `scripts/next-version.bash` works out the next `vX.Y.Z` | 🟢 implementer |
 | `docs/autocal-v2-file-transfer-spec.md` | Interface spec: the only bridge between the two sides | 🟢 both |
 | `docs/EFILive-FlashScan-V2-Serial-Protocol.pdf` | EFILive's public dyno serial protocol; local copy only, git-ignored (EFILive's copyright) | 🟢 both |
-| `readme/` | Pages for people: `how-it-works.md`, `cli-design.md` (for developers), `efilive-software.md`, `windows-vm.md` | 🟢 both |
+| `readme/` | Pages for people: `status.md`, `development.md`, `how-it-works.md`, `cli-design.md` (for developers), `efilive-software.md`, `windows-vm.md` | 🟢 both |
 | `tools/` | Bash scripts for a Windows 11 VM running EFILive V8, plus USB passthrough | 🟠 analyst |
 | `re/` | Extracted EFILive V8 files, Ghidra projects, decompiler output, notes | 🔴 analyst only |
 
@@ -36,6 +38,8 @@ uv sync --directory cli                 # set up
 uv run --directory cli pytest -v        # offline tests, no hardware
 uv run --directory cli efi --dry-run info
 ```
+
+Branches: work lands on `staging` (default). Merging `staging` into `main` publishes a GitHub Release (`v1.0.0`, then the patch number + 1 each time); see `readme/development.md`.
 
 ## Conventions
 

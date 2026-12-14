@@ -1,136 +1,129 @@
 # EFILibre
 
-EFILibre is a free, open-source complement to a very small part of the EFILive software suite, for Linux and macOS users who own an EFILive device. Today it is one read-only command line tool, `efi`, that lists and downloads the files stored on an AutoCal V2 over USB. It is a stop-gap, not a replacement for the official Windows software: it cannot tune, flash, log or change any device setting. EFILibre is an independent project, not made or endorsed by EFILive Limited.
+> [!CAUTION]
+> **Use EFILibre at your own risk.** It is for educational purposes only. The authors and contributors take no responsibility for any damage to your device or vehicle, or for anything that follows from using the vehicle. Have all work on a car or other vehicle done by a licensed mechanic. See [LICENSE](LICENSE).
 
-## The tool
+EFILibre is free, open-source software for Linux users who own an EFILive device. Today it is one command, `efi`, that lists and downloads the files stored on an **AutoCal V2** over USB, without Windows.
 
-`efi` is a read-only command line tool. Over USB it identifies an AutoCal V2, lists the folders in its memory and copies files off it byte for byte.
+It is read-only: it cannot tune, flash, log, delete or change anything on the device. It is not a replacement for the official EFILive software, and it is an independent project, not made or endorsed by EFILive Limited.
 
-- `info`: says whether the device answers, and prints its model and firmware version.
-- `ls '<folder>'`: lists one folder with type, attributes, size and name.
-- `get '<path>' <file>`: downloads one file.
+> [!WARNING]
+> 🟠 `efi` has not yet been tested against a real AutoCal. See [readme/status.md](readme/status.md).
 
-It cannot change the device. Only ten read-only commands can be sent, that check sits in one function with its own tests, and a file is only ever opened in read mode.
+## Install
 
-## Requirements and setup
+Linux only. 🟠 macOS is not tested or supported, but contributions are welcome (see [readme/development.md](readme/development.md)).
 
-Tested on Linux only. It should also run on macOS with libusb installed, but that has not been tried.
+1. Install [uv](https://docs.astral.sh/uv/), which installs `efi` and the Python it needs:
 
-It needs Python 3.11 or later, [uv](https://docs.astral.sh/uv/), and the `libusb-1.0` runtime library. `pyusb` is pure Python, so no compiler or development headers are needed.
+   ```bash
+   curl -LsSf https://astral.sh/uv/install.sh | sh
+   ```
 
-Run every command below from the root of your EFILibre checkout.
+2. Install `efi`. The installer also adds a udev rule so your account can open the AutoCal without `sudo`, so it may ask for your password:
 
-1. Install the dependencies:
+   ```bash
+   curl -fsSL https://github.com/rj-xy/EFILibre/releases/latest/download/install.bash | bash
+   ```
+
+3. Unplug and replug the AutoCal, then check that it answers:
+
+   ```bash
+   efi info
+   ```
+
+`efi` also needs the `libusb-1.0` library, which most Linux systems already have. The installer warns you if it is missing.
+
+## Update
+
+Run the installer again. It replaces `efi` with the latest release:
 
 ```bash
-uv sync --directory cli
+curl -fsSL https://github.com/rj-xy/EFILibre/releases/latest/download/install.bash | bash
 ```
 
-2. On Linux, install the udev rule once, so that a normal account can open the device without `sudo`. Unplug and replug the AutoCal afterwards:
+To install a particular release instead, for example to go back to an earlier one, pick it from the [Releases page](https://github.com/rj-xy/EFILibre/releases):
 
 ```bash
-sudo install -m 0644 cli/70-autocal-v2.rules /etc/udev/rules.d/70-autocal-v2.rules && sudo udevadm control --reload-rules && sudo udevadm trigger
+curl -fsSL https://github.com/rj-xy/EFILibre/releases/latest/download/install.bash | bash -s -- --version 1.0.0
 ```
 
-The AutoCal must be plugged into the computer that runs the tool, not passed through to a virtual machine.
+## Uninstall
 
-## Use
+This removes the `efi` command and the udev rule. Files you copied off the device stay where you saved them.
+
+```bash
+curl -fsSL https://github.com/rj-xy/EFILibre/releases/latest/download/install.bash | bash -s -- uninstall
+```
+
+## Usage
+
+Plug the AutoCal into the computer by USB. Put device paths in single quotes so the shell keeps the backslashes.
 
 Check the device and print its model and firmware version:
 
 ```bash
-uv run --directory cli efi info
+efi info
 ```
 
 List a folder:
 
 ```bash
-uv run --directory cli efi ls '\EFILive\Scan'
+efi ls '\EFILive\Scan'
 ```
 
-Download a file:
+Download a file into the current folder:
 
 ```bash
-uv run --directory cli efi get '\EFILive\Scan\LOG001.efi' /tmp/LOG001.efi
+efi get '\EFILive\Scan\LOG001.efi' LOG001.efi
 ```
 
-Quote the backslashes in device paths. `--dry-run` prints the exact frames a command would send without opening USB, and `--verbose --log <file>` records every frame sent and received. Every option is described in `cli/README.md`.
-
-## Status
-
-As of 2026-12-14 the tool is complete, passes 283 offline tests, and has never been run against a real AutoCal.
-
-- 🟢 The protocol comes from static analysis of EFILive V8.4.94. The frames the tool sends match the ones the Windows software builds.
-- 🟠 Not yet confirmed on a device: the device slot byte, the header length the firmware expects, whether path strings end in a `00` byte, and the reply of the size query. The tool tries the likely form first and falls back where it can. Its frame log shows which form the device accepted.
-- 🟠 No download has yet been compared byte for byte with a copy made by the Windows software.
-- 🟠 The AutoCal's firmware is assumed to be 2.08.222, the version EFILive V8.4.94 ships. It has not been read off the device yet; `efi info` prints it.
-
-### Next steps
-
-1. Install the udev rule (see [Requirements and setup](#requirements-and-setup)).
-2. Plug the AutoCal into the computer, not into the Windows VM.
-3. Run `info`, then `ls '\EFILive\Scan'`, then `get`, each with `--verbose --log <file>`. Copy what the logs show into the "Open questions" table of `docs/autocal-v2-file-transfer-spec.md`. The exact commands are in its "Validation plan".
-4. Copy the same file with EFILive Explorer in the Windows VM ([readme/windows-vm.md](readme/windows-vm.md)) and check that both copies have the same `sha256sum`.
-
-## Documentation
-
-- `docs/autocal-v2-file-transfer-spec.md`: the interface specification, the only bridge between the analysis and the code.
-- `cli/README.md`: setup, every option, troubleshooting and the device error codes.
-- [readme/cli-design.md](readme/cli-design.md): for developers. How the code is layered, the USB details a maintainer must not break, fallbacks, exit codes, how the offline tests work, and known limits.
-- `AGENTS.md`: layout, clean-room rules and device safety rules for contributors and coding agents.
-- [readme/how-it-works.md](readme/how-it-works.md): plain-language overview of the USB protocol, how listing and copying work, what is still unconfirmed, and how the protocol was found.
-- [readme/efilive-software.md](readme/efilive-software.md): what is in the EFILive V8.4.94 install: the installer's identity and hash, the programs that matter, the firmware versions shipped and the drivers.
-- [readme/windows-vm.md](readme/windows-vm.md): the Windows 11 VM running EFILive V8, passing the AutoCal through to it, and recording USB traffic to check the tool.
-
-## Development
-
-The tool is written clean-room. One side studies the EFILive software and writes facts into the specification; the other writes the code from the specification alone. `re/`, the analyst's workspace, is never published.
+Overwrite a file you downloaded before:
 
 ```bash
-uv run --directory cli pytest -v
+efi get --force '\EFILive\Scan\LOG001.efi' LOG001.efi
 ```
 
-### Repository layout
+See what a command would send, without touching the device:
 
-| Path | What is in it |
-| --- | --- |
-| `cli/` | The `efi` tool: Python package in `src/efi/`, offline tests in `tests/`, the udev rule `70-autocal-v2.rules`, and `README.md` with every option |
-| `docs/` | `autocal-v2-file-transfer-spec.md`, the interface specification the tool is written from |
-| `readme/` | Background reading: how the protocol works, how the tool is built, what is in the EFILive install, and the Windows VM |
-| `tools/` | Bash scripts that build a Windows 11 VM running EFILive V8, pass the AutoCal through to it, and drive it (screenshots, clicks, keys) for USB captures |
-| `AGENTS.md` | Clean-room and device safety rules for contributors and coding agents (`CLAUDE.md` points to it) |
-| `LICENSE` | AGPL-3.0-or-later |
-| `re/` | 🔴 The analyst's private workspace. Git ignores it, and it is never published |
+```bash
+efi --dry-run ls '\EFILive\Scan'
+```
 
-### TODO
+Record every message sent and received, to help with a bug report:
 
-- [ ] GitHub Actions workflow that builds the CLI and runs the offline tests (`uv sync`, `pytest`) on every push and pull request.
-- [ ] GitHub Actions workflow that creates a release (tag, built package, release notes).
-- [ ] An "Install" section in this README with a one-line bash command that installs, updates or uninstalls `efi`.
+```bash
+efi --verbose --log efi-frames.log info
+```
 
-## EFILive Products
+Show the version and every option:
 
-[Official Products page](https://www.efilive.com/products)
+```bash
+efi --version
+efi --help
+```
 
-- FlashScan [V3](https://www.efilive.com/flashscan), V2, V1
-- AutoCal [V3](https://www.efilive.com/autocal), V2
+The folders on an AutoCal V2 are `\EFILive\Scan` (data logs), `\EFILive\Tune`, `\EFILive\Trace` and `\EFILive\Config`. Every option is described in [cli/README.md](cli/README.md).
 
-## EFILive software versions
+## Troubleshooting
 
-[Official downloads page](https://www.efilive.com/download-efilive)
+- 🔴 **No USB device found:** check that `lsusb` shows `0403:e4a3` and try another cable.
+- 🔴 **Permission denied:** run the installer again so it adds the udev rule, then unplug and replug the AutoCal.
+- 🔴 **The device is busy:** close any other program or virtual machine that is using the AutoCal. It can only be used by one at a time.
 
-- FlashScan V3
-- AutoCal V3
-- FlashScan V2/HD
-- AutoCal V2/HD
-- FlashScan V1
+More in [cli/README.md](cli/README.md#troubleshooting). To report a problem, open an [issue](https://github.com/rj-xy/EFILibre/issues) and attach the log from `--verbose --log`.
 
-## EFILive Documentation
+## More documentation
 
-[Official Documentation page](https://www.efilive.com/documentation)
+- [readme/status.md](readme/status.md): what is tested and what is not yet confirmed on a device.
+- [readme/how-it-works.md](readme/how-it-works.md): plain-language overview of how the AutoCal talks to a computer.
+- [readme/development.md](readme/development.md): running from source, tests, releases, repository layout and how to contribute.
+- [readme/cli-design.md](readme/cli-design.md): how the code is built, for developers.
+- [readme/efilive-software.md](readme/efilive-software.md): the official EFILive products, software and documentation.
+- [readme/windows-vm.md](readme/windows-vm.md): running the official EFILive software in a Windows virtual machine.
 
 ## Licence
 
-EFILibre is licensed under the [GNU Affero General Public License v3.0 or later](LICENSE) (`AGPL-3.0-or-later`). If you share a modified version, or run one as a network service, you must make its source code available under the same licence.
+EFILibre is licensed under the [GNU Affero General Public License v3.0 or later](LICENSE) (`AGPL-3.0-or-later`), with the additional disclaimer at the top of the [LICENSE](LICENSE) file. If you share a modified version, or run one as a network service, you must make its source code available under the same licence.
 
 EFILive software, firmware and documentation are copyrighted by EFILive Limited and are not part of EFILibre or covered by this licence.

@@ -57,3 +57,9 @@ All of these are in `V8/Firmware/` of the install:
 ## Other documents in the install
 
 `docs/EFILive-FlashScan-V2-Serial-Protocol.pdf` (a local copy, not in git because it is EFILive's copyrighted document) is EFILive's public RS-232 protocol for dynamometers (57600 8N1, `X:~|` frames). It is not the USB protocol, and the `efi` tool does not use it.
+
+## Official EFILive links
+
+- [Products](https://www.efilive.com/products): FlashScan [V3](https://www.efilive.com/flashscan), V2 and V1; AutoCal [V3](https://www.efilive.com/autocal) and V2.
+- [Downloads](https://www.efilive.com/download-efilive): software for FlashScan V3, AutoCal V3, FlashScan V2/HD, AutoCal V2/HD and FlashScan V1.
+- [Documentation](https://www.efilive.com/documentation).

@@ -4,9 +4,11 @@ Built on 2026-12-13 from `docs/autocal-v2-file-transfer-spec.md` (draft, 2026-12
 
 A read-only Linux command-line tool that talks to an EFILive AutoCal V2 over USB to identify the device, list stored folders and copy files off it byte for byte. It replaces the device-facing half of Windows HAPI (`EFILive_Hapi.exe`) for file retrieval only. Writing, deleting, formatting, firmware flashing, licensing and vehicle/ECU operations are out of scope and rejected by the frame builder.
 
-Status on 2026-12-14: 🟢 complete, 283 offline tests pass. 🟠 It has never been run against a real AutoCal, so the points under [Not yet confirmed](#not-yet-confirmed) are open.
+Status on 2026-12-14: 🟢 complete, 286 offline tests pass. 🟠 It has never been run against a real AutoCal, so the points under [Not yet confirmed](#not-yet-confirmed) are open.
 
 ## One-time setup
+
+🟢 Installed with `install.bash` (see the main README)? Skip this section, and type `efi ...` wherever this page says `uv run --directory cli efi ...`. The steps below are for running from a checkout.
 
 Requires Python 3.11+, `uv` and the system `libusb-1.0` runtime library. `pyusb` is pure Python, so no compiler or development headers are needed.
 

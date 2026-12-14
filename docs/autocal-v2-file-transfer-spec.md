@@ -1,6 +1,6 @@
 # AutoCal V2 file transfer: interface specification
 
-Status: 🟠 draft, 2026-12-13. Complete from static analysis of EFILive V8.4.94 (HAPI and Explorer), matching AutoCal firmware 2.08.222. Not yet checked against a USB capture. Sections marked **TBD** are not yet known. The file commands were analysed twice independently on 2026-12-13 with the same result. The one disagreement, whether string payloads end with a `00` byte, is open (see [Strings](#strings)). A read-only tool was written from this document on 2026-12-13 and 2026-12-14 (`cli/`, 283 offline tests). It has not been run against a device. What its first run has to show is listed under [Open questions](#open-questions).
+Status: 🟠 draft, 2026-12-13. Complete from static analysis of EFILive V8.4.94 (HAPI and Explorer), matching AutoCal firmware 2.08.222. Not yet checked against a USB capture. Sections marked **TBD** are not yet known. The file commands were analysed twice independently on 2026-12-13 with the same result. The one disagreement, whether string payloads end with a `00` byte, is open (see [Strings](#strings)). A read-only tool was written from this document on 2026-12-13 and 2026-12-14 (`cli/`, 286 offline tests). It has not been run against a device. What its first run has to show is listed under [Open questions](#open-questions).
 
 This document describes how a host computer lists and downloads files stored in an EFILive AutoCal V2's internal memory. It is the only input for the clean-room Linux tool (see [Clean-room rules](#clean-room-rules)).
 
