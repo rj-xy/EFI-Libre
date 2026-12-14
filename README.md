@@ -3,14 +3,42 @@
 > [!CAUTION]
 > **Use EFILibre at your own risk.** It is for educational purposes only. The authors and contributors take no responsibility for any damage to your device or vehicle, or for anything that follows from using the vehicle. Have all work on a car or other vehicle done by a licensed mechanic. See [DISCLAIMER.md](DISCLAIMER.md).
 
-EFILibre is free, open-source software for Linux users who own an EFILive device. Today it is one command, `efi`, that lists and downloads the files stored on an **AutoCal V2** over USB, without Windows.
+EFILibre is free, open-source software for people who own an EFILive device. It lists and downloads the files stored on an **AutoCal V2** over USB, without Windows. It comes in three forms:
+
+- 🟢 **Web app:** open [rj-xy.github.io/EFILibre](https://rj-xy.github.io/EFILibre/) in Chrome, Edge or Brave, plug the AutoCal in and press Connect. Nothing to install.
+- 🟢 **Android app:** an APK on the [Releases page](https://github.com/rj-xy/EFILibre/releases), for phones and tablets with a USB-OTG cable.
+- 🟢 **Command line:** `efi`, for Linux.
 
 It is read-only: it cannot tune, flash, log, delete or change anything on the device. It is not a replacement for the official EFILive software, and it is an independent project, not made or endorsed by EFILive Limited.
 
 > [!WARNING]
-> 🟠 `efi` has not yet been tested against a real AutoCal. See [readme/status.md](readme/status.md).
+> 🟠 Neither the app nor `efi` has been tested against a real AutoCal yet. See [readme/status.md](readme/status.md).
+
+## Web app
+
+1. Open [rj-xy.github.io/EFILibre](https://rj-xy.github.io/EFILibre/) in Chrome, Edge, Brave or Opera. Firefox and Safari cannot reach USB devices.
+2. Plug the AutoCal in by USB and press **Connect AutoCal**. The browser asks which device to allow.
+3. Pick a folder (Scan, Tune, Trace, Config) and tap a file to download it.
+
+| | Where | Works? |
+| --- | --- | --- |
+| 🟢 | Linux | Yes, after installing the udev rule once (step 2 of [Install](#install), or the `sudo install` command in [readme/development.md](readme/development.md#run-from-a-checkout)) |
+| 🟢 | Android, ChromeOS | Yes, with Chrome and a USB-OTG cable on Android |
+| 🟠 | macOS | Not tested or supported |
+| 🔴 | Windows | No: the EFILive driver owns the AutoCal, so the browser cannot open it |
+
+## Android app
+
+1. On your phone, download `efilibre-<version>-arm64.apk` from the latest [release](https://github.com/rj-xy/EFILibre/releases/latest). It runs on 64-bit ARM phones and tablets, which is almost all of them.
+2. Open it and allow installing from your browser when Android asks.
+3. Plug the AutoCal in with a USB-OTG cable or adapter, open EFILibre and press **Connect AutoCal**. Downloaded files go to `Downloads/EFILibre`.
+
+To update, install the newer APK over the old one. To uninstall, long-press the EFILibre icon and choose Uninstall.
 
 ## Install
+
+These steps install the `efi` command line tool.
+
 
 Linux only. 🟠 macOS is not tested or supported, but contributions are welcome (see [readme/development.md](readme/development.md)).
 
@@ -116,6 +144,7 @@ More in [cli/README.md](cli/README.md#troubleshooting). To report a problem, ope
 ## More documentation
 
 - [readme/status.md](readme/status.md): what is tested and what is not yet confirmed on a device.
+- [readme/app.md](readme/app.md): how the web and Android app are built, tested and released.
 - [readme/how-it-works.md](readme/how-it-works.md): plain-language overview of how the AutoCal talks to a computer.
 - [readme/development.md](readme/development.md): running from source, tests, releases, repository layout and how to contribute.
 - [readme/cli-design.md](readme/cli-design.md): how the code is built, for developers.

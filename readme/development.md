@@ -39,7 +39,7 @@ uv run --directory cli pytest -v
 ## Continuous integration and releases
 
 - 🟢 `.github/workflows/ci.yml` runs the tests on Python 3.11 to 3.14, builds the package and installs the wheel, on every push (except to `main`) and every pull request.
-- 🟢 `.github/workflows/release.yml` runs on every push to `main`: it runs CI, then publishes a GitHub Release with the wheel, the sdist, `install.bash` and the udev rule.
+- 🟢 `.github/workflows/release.yml` runs on every push to `main`: it runs CI, then publishes a GitHub Release with the wheel, the sdist, `install.bash`, the udev rule and the Android APK, and deploys the web app to GitHub Pages. The app side is described in [app.md](app.md).
 - 🟢 Branches: work lands on `staging` (the default branch). Merging `staging` into `main` publishes a release.
 - 🟢 Versions: the first release is `v1.0.0`, and each release after it raises the last number by one (`v1.0.1`, `v1.0.2`, …). `.github/scripts/next-version.bash` works this out from the git tags. To start a new series, raise `version` in `cli/pyproject.toml` (for example to `1.1.0`); when it is higher than the next patch number, it wins. The release build stamps the version into the package, so `efi --version` shows it.
 
@@ -52,6 +52,7 @@ uv run --directory cli pytest -v
 | Path | What is in it |
 | --- | --- |
 | `cli/` | The `efi` tool: Python package in `src/efi/`, offline tests in `tests/`, the udev rule `70-autocal-v2.rules`, and `README.md` with every option |
+| `app/` | The EFILibre Flutter app for the web and Android ([app.md](app.md)) |
 | `install.bash` | End-user installer: installs, updates or uninstalls `efi` and the udev rule. Published with each release |
 | `.github/` | CI and release workflows, and the script that works out the next version |
 | `docs/` | `autocal-v2-file-transfer-spec.md`, the interface specification the tool is written from |

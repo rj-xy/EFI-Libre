@@ -7,6 +7,7 @@ EFILibre: free Linux/macOS tools for owners of EFILive devices (FlashScan, AutoC
 | Path | What it is | Side |
 | --- | --- | --- |
 | `cli/` | `efi` Python CLI (uv, pyusb, pytest) | 🟢 implementer |
+| `app/` | EFILibre Flutter app for the web (WebUSB) and Android: Dart port of the CLI core in `lib/src/core/` | 🟢 implementer |
 | `install.bash` | End-user installer (install, update, uninstall), published with each release | 🟢 implementer |
 | `.github/` | CI and release workflows; `scripts/next-version.bash` works out the next `vX.Y.Z` | 🟢 implementer |
 | `docs/autocal-v2-file-transfer-spec.md` | Interface spec: the only bridge between the two sides | 🟢 both |
@@ -28,7 +29,7 @@ These rules protect the project's licence and its users. Breaking them is worse 
 
 The CLI is read-only on purpose. A wrong frame can brick a device the owner paid for.
 
-- 🔴 Never add or send firmware, flash, erase, write, delete, format, licensing or settings commands. The allow-list in `build_request()` in `cli/src/efi/protocol.py` is the single gate; keep it that way and keep its tests.
+- 🔴 Never add or send firmware, flash, erase, write, delete, format, licensing or settings commands. The allow-list in `build_request()` in `cli/src/efi/protocol.py` is the CLI's single gate, and `buildRequest()` in `app/lib/src/core/protocol.dart` is the app's; keep it that way, keep the two identical, and keep their tests. The app's platform code (`app/lib/src/usb/`, `UsbBridge.kt`) only moves bytes and must never build frames.
 - 🔴 Never run commands against real hardware unless the user asks. Use `--dry-run` or the offline tests.
 
 ## Commands
@@ -37,6 +38,8 @@ The CLI is read-only on purpose. A wrong frame can brick a device the owner paid
 uv sync --directory cli                 # set up
 uv run --directory cli pytest -v        # offline tests, no hardware
 uv run --directory cli efi --dry-run info
+(cd app && flutter test)                # app tests, no hardware
+(cd app && flutter run -d chrome)       # web app locally
 ```
 
 Branches: work lands on `staging` (default). Merging `staging` into `main` publishes a GitHub Release (`v1.0.0`, then the patch number + 1 each time); see `readme/development.md`.
