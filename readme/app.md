@@ -63,7 +63,13 @@ Android only updates an app with an APK signed by the same key. The release buil
 | `EFILIBRE_KEY_ALIAS` | Key alias |
 | `EFILIBRE_KEY_PASSWORD` | Key password |
 
-🟠 Without them, CI signs with a throwaway debug key: the APK installs, but each release has a different key, so updating means uninstalling first. Keep a backup of the keystore outside GitHub: a lost key means no more updates for existing installs.
+`app/android/signing/signing-key.bash` sets them up. The first time, it makes the key, saves it SOPS-encrypted (age, the maintainer's key in `.sops.yaml`) to `app/android/signing/release-keystore.sops.yaml`, and sets the four secrets. After that, it sets the secrets again from that backup. The key only ever exists unencrypted in `/tmp` (RAM) while the script runs.
+
+```bash
+bash app/android/signing/signing-key.bash
+```
+
+🟠 Without the secrets, CI signs with a throwaway debug key: the APK installs, but each release has a different key, so updating means uninstalling first. A lost key means no more updates for existing installs, so keep the age key that decrypts the backup safe.
 
 ### GitHub Pages
 

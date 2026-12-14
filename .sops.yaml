@@ -1,0 +1,5 @@
+# Android release signing key backup (readme/app.md → APK signing). Encrypted to the maintainer's age key only;
+# CI never decrypts it: it signs with the GitHub Actions secrets that app/android/signing/signing-key.bash sets from it.
+creation_rules:
+  - path_regex: app/android/signing/.*\.sops\.yaml$
+    age: age13yd4stl3f5wjet3x0v8ypu94mceyg5x3clfyvgnpzm4v004ssvfsfk2cjz
