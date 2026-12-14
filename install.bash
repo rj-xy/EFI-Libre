@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Install, update or uninstall the EFILibre `efi` command.
 #
-#   curl -fsSL https://github.com/rj-xy/EFI-Libre/releases/latest/download/install.bash | bash
-#   curl -fsSL https://github.com/rj-xy/EFI-Libre/releases/latest/download/install.bash | bash -s -- uninstall
+#   curl -fsSL https://github.com/rj-xy/efi-libre/releases/latest/download/install.bash | bash
+#   curl -fsSL https://github.com/rj-xy/efi-libre/releases/latest/download/install.bash | bash -s -- uninstall
 #
 # Commands: install (default, also updates), uninstall.
 # Options:  --version X.Y.Z  install that release instead of the latest
@@ -11,7 +11,7 @@
 # EFILibre is for educational purposes only. Use it at your own risk: see the README and LICENSE.
 set -euo pipefail
 
-repo="rj-xy/EFI-Libre"
+repo="rj-xy/efi-libre"
 package="efi-cli"
 rule_name="70-autocal-v2.rules"
 rule_path="/etc/udev/rules.d/$rule_name"
