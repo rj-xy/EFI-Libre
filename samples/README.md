@@ -65,16 +65,30 @@ What the thread says happened: after a PC restart, the owner's newest tunes woul
 
 Seen in these files only:
 
-- They start with the same 16-bit words `08 00 03 00`, then a word that is `1` (or `4` in the Ram file), then a small number that differs per file.
-- From offset `0x3f8` there's plain text in INI style: `[SOURCE]`, `[VEHICLE]`, `[SEGMENTS]`, `[SECURITY]`, `[INFO]`, each with a count after the name (`[SOURCE],14`). It holds the VIN, ECU OS and segment numbers, lock flags and the created and modified dates.
-- After that comes the body: close to 8 bits per byte, not readable. It looks compressed rather than encrypted (see below).
-- Tunes edited in V7.5 end with a plain-text edit log, one "`<table>`, modified." line per change, next to the software version.
+- They start with a 1,024-byte (`0x000..0x3ff`) header, mostly zeros: `08 00 03 00`, a format word (`1`, or `4` in the Ram file), a small integer, `03 00 01 01`, then three little-endian 32-bit values:
+  - `0x10`: INI metadata length in bytes (`679` Firebird, `1,027` GMC, `944` Ram).
+  - `0x14`: count of 4 KB ECU blocks (`128` = 512 KB for LS1B, `768` = 3 MB for E78, `1,026` = 4 MB + 8 KB for Ram CME).
+  - `0x18`: tune payload length in bytes (`450,936`, `2,775,241` / `2,775,375` / `2,772,593`, `3,545,227`).
+- At `0x3f8` is `.CXZ` followed by 4 bytes that differ on every save (even between the three GMC files).
+- From `0x400` there's plain text in INI style: `[SOURCE]`, `[VEHICLE]`, `[SEGMENTS]`, `[SECURITY]`, `[INFO]`, each with a line count after the name (`[SOURCE],14`). It holds the VIN, ECU OS and segment numbers, lock flags and the created and modified dates.
+- Straight after the INI are `12 × block count` scrambled bytes (`1,536` Firebird, `9,216` GMC, `12,312` Ram) — likely a per-block index table (not decoded), followed by the `0x18`-length tune payload, then a 20-byte footer.
+- Tunes edited in V7.5 end with a plain-text edit log after the footer, one "`<table>`, modified." line per change, next to the software version.
 
 ## Compressed or encrypted?
 
-Checked 2026-12-14 on the five files above, from the outside only: byte statistics and standard decompressors, no EFILive software.
+Checked 2026-12-14 against EFILive's public documentation and the five files above, from the outside only (byte statistics, standard decompressors and comparing the three GMC files against each other; no EFILive software).
 
-The test is a chi-square over 1 MB from the middle of each file: how evenly the 256 byte values are spread. Encrypted data with a strong cipher is even and scores near 255. Compressed data isn't, and scores higher. Known samples first, then the tunes:
+**Short answer: both** — per-block custom compression wrapped in a lightweight XOR cipher (for standard `.ctz` files).
+
+### What EFILive's public docs say
+
+- `.ctz` stands for **calibration tune zipped** ([EFILive KB: Tune File Formats](https://service.efilive.com/kb/articles/tune-file-formats)); `.coz` is calibration only zipped.
+- Standard `.ctz` files are described as encrypted with EFILive proprietary routines ([Bin Mapping](https://service.efilive.com/news/posts/bin-mapping), [FlashScan](https://www.efilive.com/flashscan)); [EFILive Error Codes](https://content.efilive.com/documents/EFILive%20Error%20Codes.pdf) lists both `$039A Data Decompress Failed` and `$039B Data Decryption Failed`.
+- Since April 2021 (V8.3.5), EFILive offers an **optional stronger encryption** carried out on board a FlashScan V3 ([Tune File Encryption](https://service.efilive.com/news/posts/tune-file-encryption-2)); those files cannot be re-opened in V7/V8 and begin with `$76336372` (`v3cr`, error `$0B01`). **None of the five sample files use V3 hardware encryption** — even the 2024 locked Ram file uses the standard `.ctz` container.
+
+### What the bytes show
+
+First, a chi-square test over 1 MB from the middle of each file checks how evenly the 256 byte values are spread. Strong modern ciphers are flat and score near 255; compressed data (and compressed data under a simple XOR) is uneven and scores higher:
 
 | | Data | Chi-square |
 | --- | --- | --- |
@@ -87,11 +101,27 @@ The test is a chi-square over 1 MB from the middle of each file: how evenly the 
 | 🟠 | `2014-gmc-hd-e78-stock.ctz` | 1,448 |
 | 🪵 | `1998-pontiac-firebird-ls1-sd-autove.ctz` | 21,439 (the file is only 482 KB, so this is its second half, plain-text edit log included: it doesn't count) |
 
-- 🟢 **Not strongly encrypted:** every tune body scores well above 255, in the range of compressed data.
-- 🔴 **Not a standard compression format:** no zlib, gzip, bzip2, xz, LZMA or zip stream decodes from the body. The gzip magic bytes (`1f 8b`) appear about as often as in random data of the same size (35 to 54 times in the GMC and Ram files, 42 to 54 expected), and the few raw-deflate hits in the first 8 KB give under 420 bytes each: chance matches, as random data gives too.
-- 🟠 **Unknown:** whether a light scrambling layer sits on top of the compression. A simple XOR or byte substitution keeps the uneven spread, so this test can't see it. Locked tunes (the `Read` and `Modify` flags in `[SECURITY]`) may be protected that way. What the flags mean isn't known.
+- 🟢 **Not strongly encrypted:** every tune body scores well above 255, matching the absence of `v3cr` hardware encryption.
+- 🔴 **Not a standard compression format:** no zlib, gzip, bzip2, xz, LZMA or zip stream decodes from the body. The gzip magic bytes (`1f 8b`) appear about as often as in random data of the same size (35 to 54 times in the GMC and Ram files, 42 to 54 expected).
+- 🟢 **Light XOR layer confirmed across all five files:** XORing the three GMC files (`stock`, `m5`, `m10`) against each other cancels identical ECU regions and exposes a per-block XOR cipher made of two parts:
+  1. a **shared 1,024-byte repeating pad** (present in all five files, from the 2015 Firebird to the 2024 locked Ram);
+  2. a **per-block linear byte ramp** that resets at each block boundary and changes on every save.
 
-Going further means reverse-engineering EFILive's tune format. That is out of scope: EFILibre copies `.ctz` files byte for byte and never decodes them ([the spec's Scope](../docs/autocal-v2-file-transfer-spec.md#scope)), and for locked tunes it would mean getting round the tuner's protection.
+  Even in the raw ciphertext without any key, exact byte matches at lag 1,024 jump far above random (39 per 10,000):
+
+  | | File | Matches per 10,000 at lag 1,024 |
+  | --- | --- | --- |
+  | 🪵 | Random bytes | 39 |
+  | 🟢 | `1998-pontiac-firebird-ls1-sd-autove.ctz` | 289 |
+  | 🟢 | `2014-gmc-hd-e78-stock.ctz` | 668 |
+  | 🟢 | `2016-ram-3500-cummins-as69rc-fturbo-csp4.ctz` | 677 |
+
+- 🟢 **Real ECU bytes underneath:** removing those two XOR layers on blocks of `2014-gmc-hd-e78-stock.ctz` yields raw PowerPC (MPC5566) machine code in full 4,096-byte blocks and intact ASCII strings (the truck's VIN and segment part number `12658424`, matching `S02`) alongside short run markers in shorter blocks.
+- 🟠 **Per-block custom compression (inferred):** block lengths vary up to 4,096 bytes, and the edited GMC files shift payload length by `+134` bytes (`m5`) and `−2,648` bytes (`m10`) while still aligning across over 90 % of the payload. Exact decompression rules weren't worked out.
+
+### Stopping here
+
+What isn't decoded, and won't be: the `12 × block count` block table (assumed), how the 1,024-byte pad and per-block slopes are derived, and the exact decompression rules. Going further would mean building a `.ctz` decoder that strips tuner protection from locked files (`Read=0`, `Modify=0`). That is out of scope: EFILibre copies `.ctz` files byte for byte and never decodes them ([the spec's Scope](../docs/autocal-v2-file-transfer-spec.md#scope)).
 
 ## Use in EFILibre
 
