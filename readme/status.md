@@ -6,7 +6,7 @@ Updated 2026-12-19. What is known to work, what is still unconfirmed on a real d
 
 - 🟢 The protocol comes from static analysis of EFILive V8.4.94, and the device accepted it as built: slot byte `7`, the 12-byte long header, path strings without a `00` byte, no reset commands on connect. No fallback was needed.
 - 🟢 `SIZE` replies with a 4-byte little-endian count, listings end on error `0x0185`, and a file ends with a 0-byte `READ` reply.
-- 🟢 The tool passes 286 offline tests.
+- 🟢 The tool passes 294 offline tests.
 - 🟠 The web app and the Android app share the CLI's protocol code (ported to Dart) but have not been run against a real AutoCal yet.
 - 🟠 No download has yet been compared byte for byte with a copy made by the Windows software.
 - 🟠 Only firmware 2.07.139 has been seen. The spec was written against 2.08.222, the version EFILive V8.4.94 ships; nothing in the run needed it.
@@ -18,4 +18,4 @@ The points still open are under "Not yet confirmed" in [cli/README.md](../cli/RE
 
 1. Run the web app on Linux in Chrome against an AutoCal, then the Android app, and add a device report for each.
 2. Copy the same file with EFILive Explorer in the Windows VM ([windows-vm.md](windows-vm.md)) and check that both copies have the same `sha256sum`.
-3. Settle the remaining open questions: the directory record's date, time and text columns, against dates known from the Windows software.
+3. Settle the remaining open questions: the directory record's extra number and text columns, against what the Windows software shows for the same files.

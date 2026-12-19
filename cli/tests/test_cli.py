@@ -20,8 +20,8 @@ from efi.protocol import Command
 WORKED_EXAMPLE = "01 54 01 82 07 00 00 00 00 00 00 00 81 77"
 
 
-def row(kind: str, attr: str, size: str, name: str) -> str:
-    return f"{kind:<5} {attr:<9} {size:>12}  {name}"
+def row(kind: str, attr: str, size: str, name: str, modified: str = "-") -> str:
+    return f"{kind:<5} {attr:<9} {size:>12}  {modified:<19}  {name}"
 
 
 class TestParsing:
@@ -162,7 +162,7 @@ class TestAgainstFakeDevice:
         assert run_cli(["ls", r"\EFILive\Scan"], transport_override=make_device()) == EXIT_OK
         lines = capsys.readouterr().out.splitlines()
         assert lines[0] == "🟢 \\EFILive\\Scan: 9 entries (volume 2)"
-        assert lines[1].split() == ["TYPE", "ATTR", "SIZE", "NAME"]
+        assert lines[1].split() == ["TYPE", "ATTR", "SIZE", "MODIFIED", "NAME"]
         assert lines[2:11] == [
             row("DIR", "0x10 [D]", "-", ".\\"),
             row("DIR", "0x10 [D]", "-", "..\\"),
@@ -170,7 +170,7 @@ class TestAgainstFakeDevice:
             row("DIR", "0x10 [D]", "-", "Empty\\"),
             row("FILE", "0x02 [H]", "6", "HIDDEN.dat"),
             row("FILE", "0x04 [S]", "3", "SYS.dat"),
-            row("FILE", "0x00 [-]", f"{BIG_SIZE:,}", "LOG001.efi"),
+            row("FILE", "0x00 [-]", f"{BIG_SIZE:,}", "LOG001.efi", "2024-12-13 12:00:00"),
             row("FILE", "0x00 [-]", "17", "SMALL.efi"),
             row("FILE", "0x00 [-]", "0", "EMPTY.efi"),
         ]

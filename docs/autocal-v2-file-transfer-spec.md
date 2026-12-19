@@ -163,7 +163,7 @@ Command code = `0x8000 | group << 8 | action`. Codes the Linux tool needs:
 | Offset | Size | Field |
 | --- | --- | --- |
 | `0x00` | 4 | file size, u32 LE |
-| `0x04` | 4 | date and time, u32. Probably the FAT/DOS packed format (high 16 bits date, low 16 bits time). **TBD**: confirm against the date Explorer shows |
+| `0x04` | 4 | date and time the entry was last written, u32 LE, FAT/DOS packed format: high 16 bits date (bits 15–9 year − 1980, 8–5 month, 4–0 day), low 16 bits time (15–11 hour, 10–5 minute, 4–0 seconds ÷ 2). The device's clock, no time zone. 🟢 Confirmed 2026-12-19 on firmware 2.07.139: every entry decodes to a valid date, a DTC report decodes to the minute written inside it, and EFILive's controller files to the build date in their text |
 | `0x08` | 4 | a number Explorer shows as an extra column; meaning **TBD** |
 | `0x0C` | 1 | attributes, FAT style: `0x02` hidden, `0x04` system, `0x10` folder. Explorer skips hidden and system entries, and `.` / `..` |
 | `0x0D` | 1 | unused here |
@@ -263,7 +263,7 @@ These are the questions the Linux tool's implementer asked, with what the tool d
 | How is the end of a file signalled: a 0-byte reply, error `0x0189`, or a short final block? | Stops on a 0-byte reply or `0x0189`; any other error is a failure | 🟢 A short final block, then a 0-byte reply. No `0x0189` |
 | Does `CLOSE` answer `0x0188` when no file is open? | Ignores any `CLOSE` error | 🟢 No: it answers normally |
 | What do the `PING_SELF` state bytes `0x01`, `0x02` and `0xFF` mean? | Prints the byte | 🟠 Open: the byte was `0x00` every time |
-| What are the date and time at `0x04`, the number at `0x08`, and the three text columns of the directory record? | Prints them raw | 🟠 Open: needs a folder whose dates are known from the Windows software |
+| What are the date and time at `0x04`, the number at `0x08`, and the three text columns of the directory record? | Prints the date and time (`efi ls`, MODIFIED); the rest is parsed but not shown | 🟢 `0x04` is a FAT/DOS date and time (see [Directory record](#directory-record)). 🟠 Open: `0x08` was `0` and the text columns empty on every entry |
 | Are there folders outside the four known ones, and which volume holds `\EFILive` and `\`? | Requires `--volume` for unknown paths | 🟢 Both volumes have `\` and `\EFILive`. Volume 1 holds `Config`; volume 2 holds `Scan` and `Tune` (with an empty `Tune\Read`). No other folders, and no `Trace` on this device |
 | Must an AutoCal be linked to a FlashScan before it will copy files? | Reports the error | 🟢 No `0x010D` on this device. Whether it is linked was not checked |
 | What does the device put in the reply's slot byte and 32-bit argument? | Ignores both | 🟠 Slot byte `0x00` in every reply. The argument holds small numbers (0 to 7); their meaning is open |

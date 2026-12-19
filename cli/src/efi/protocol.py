@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import struct
 from dataclasses import dataclass
+from datetime import datetime
 from enum import IntEnum
 
 from efi.errors import CrcError, DisallowedCommandError, ProtocolError
@@ -428,6 +429,24 @@ def _decode_cstr(buf: bytes) -> str:
     return bytes(buf[: end] if end != -1 else buf).decode("latin-1")
 
 
+def decode_fat_datetime(raw: int) -> datetime | None:
+    """Decode the directory record's date and time (offset 0x04): FAT packed format.
+
+    High 16 bits date (bits 15-9 year since 1980, 8-5 month, 4-0 day), low 16 bits time
+    (15-11 hour, 10-5 minute, 4-0 seconds / 2). Confirmed on an AutoCal V2 (firmware 2.07.139,
+    2026-12-19). The device clock has no time zone, so the result is naive. None when the
+    value is not a real date and time (0 on folders some devices never stamped, for example).
+    """
+    date, time = raw >> 16, raw & 0xFFFF
+    try:
+        return datetime(
+            1980 + (date >> 9), (date >> 5) & 0x0F, date & 0x1F,
+            time >> 11, (time >> 5) & 0x3F, (time & 0x1F) * 2,
+        )
+    except ValueError:
+        return None
+
+
 @dataclass(frozen=True)
 class DirectoryEntry:
     """One 124-byte FINDFIRST/FINDNEXT record."""
@@ -452,6 +471,11 @@ class DirectoryEntry:
     @property
     def is_system(self) -> bool:
         return bool(self.attributes & ATTR_SYSTEM)
+
+    @property
+    def modified(self) -> datetime | None:
+        """Date and time last written, by the device's clock; None when not a valid date."""
+        return decode_fat_datetime(self.raw_datetime)
 
     @property
     def is_dot_entry(self) -> bool:

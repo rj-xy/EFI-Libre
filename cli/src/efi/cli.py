@@ -297,13 +297,14 @@ def cmd_ls(run: Run) -> int:
     result = run.client.list_dir(run.args.folder)
     folder = normalize_remote_path(run.args.folder)
     run.console.ok(f"{folder}: {len(result.entries)} entries (volume {run.client.volume_for(folder)})")
-    run.console.line(f"{'TYPE':<5} {'ATTR':<9} {'SIZE':>12}  NAME")
+    run.console.line(f"{'TYPE':<5} {'ATTR':<9} {'SIZE':>12}  {'MODIFIED':<19}  NAME")
     for entry in result.entries:
         kind = "DIR" if entry.is_dir else "FILE"
         attr = f"{entry.attributes:#04x} [{entry.attr_flags}]"
         size = "-" if entry.is_dir else f"{entry.size:,}"
+        modified = f"{entry.modified:%Y-%m-%d %H:%M:%S}" if entry.modified else "-"
         name = entry.name + ("\\" if entry.is_dir else "")
-        run.console.line(f"{kind:<5} {attr:<9} {size:>12}  {name}")
+        run.console.line(f"{kind:<5} {attr:<9} {size:>12}  {modified:<19}  {name}")
 
     if result.ended_normally:
         run.console.line(

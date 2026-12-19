@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import struct
+from datetime import datetime
 
 import pytest
 
@@ -26,6 +27,7 @@ from efi.protocol import (
     command_name,
     command_timeout_ms,
     crc16_arc,
+    decode_fat_datetime,
     encode_ascii_string,
     normalize_remote_path,
     parse_app_version_reply,
@@ -196,6 +198,30 @@ class TestErrorReplies:
         assert describe_device_error(0x7777) == "unknown device error"
 
 
+class TestFatDatetime:
+    def test_value_from_a_real_device(self) -> None:
+        # A DTC report on an AutoCal V2 (firmware 2.07.139); the report's own text says 13 Jul 2019 08:30.
+        assert decode_fat_datetime(0x4EED43CA) == datetime(2019, 7, 13, 8, 30, 20)
+
+    def test_date_in_high_half_time_in_low_half(self) -> None:
+        assert decode_fat_datetime(0x598D6000) == datetime(2024, 12, 13, 12, 0, 0)
+
+    def test_earliest_and_latest(self) -> None:
+        assert decode_fat_datetime((1 << 5 | 1) << 16) == datetime(1980, 1, 1)
+        latest = (127 << 9 | 12 << 5 | 31) << 16 | (23 << 11 | 59 << 5 | 29)
+        assert decode_fat_datetime(latest) == datetime(2107, 12, 31, 23, 59, 58)
+
+    @pytest.mark.parametrize("raw", [
+        0,  # never stamped
+        (13 << 5 | 1) << 16,  # month 13
+        (2 << 5 | 30) << 16,  # 30 February
+        (1 << 5 | 1) << 16 | 24 << 11,  # hour 24
+        (1 << 5 | 1) << 16 | 60 << 5,  # minute 60
+    ])
+    def test_invalid_values_give_none(self, raw: int) -> None:
+        assert decode_fat_datetime(raw) is None
+
+
 class TestDirectoryRecord:
     def test_full_record(self) -> None:
         record = bytearray(DIR_RECORD_LEN)
@@ -207,6 +233,7 @@ class TestDirectoryRecord:
         entry = parse_directory_record(bytes(record))
         assert (entry.name, entry.size, entry.attributes) == ("LOG001.efi", 33089, 0x20)
         assert (entry.raw_datetime, entry.extra_u32) == (0x598D6000, 7)
+        assert entry.modified == datetime(2024, 12, 13, 12, 0, 0)
         assert (entry.col1, entry.col2, entry.col3) == ("1G1YY22G965100001", "LS3", "E38")
         assert entry.attr_flags == "-" and not entry.is_dir
 

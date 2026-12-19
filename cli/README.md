@@ -4,7 +4,7 @@ Built on 2026-12-13 from `docs/autocal-v2-file-transfer-spec.md` (draft, 2026-12
 
 A read-only Linux command-line tool that talks to an EFILive AutoCal V2 over USB to identify the device, list stored folders and copy files off it byte for byte. It replaces the device-facing half of Windows HAPI (`EFILive_Hapi.exe`) for file retrieval only. Writing, deleting, formatting, firmware flashing, licensing and vehicle/ECU operations are out of scope and rejected by the frame builder.
 
-Status on 2026-12-19: 🟢 complete, 286 offline tests pass, and 🟢 tested on a real AutoCal V2 on Linux: on 2026-12-19 it listed and downloaded all 46 files on a friend's device (firmware 2.07.139) with no errors ([device report](../device-reports/2026-12-19-autocal-v2/README.md)). The points still open are under [Not yet confirmed](#not-yet-confirmed).
+Status on 2026-12-19: 🟢 complete, 294 offline tests pass, and 🟢 tested on a real AutoCal V2 on Linux: on 2026-12-19 it listed and downloaded all 46 files on a friend's device (firmware 2.07.139) with no errors ([device report](../device-reports/2026-12-19-autocal-v2/README.md)). The points still open are under [Not yet confirmed](#not-yet-confirmed).
 
 ## One-time setup
 
@@ -61,7 +61,7 @@ uv run --directory cli efi ls '\EFILive\Trace'
 uv run --directory cli efi ls '\EFILive\Config'
 ```
 
-Prints every directory record returned by `FINDFIRST`/`FINDNEXT` with type (`DIR` or `FILE`), attribute byte and flags (`D` folder, `H` hidden, `S` system), size and name (folders end with `\`). At the end of the table it prints the device error code that ended `FINDNEXT`: `🟢` for `0x0185` (file or folder not found), or `🟠` for any other code (which may mean the listing was cut short).
+Prints every directory record returned by `FINDFIRST`/`FINDNEXT` with type (`DIR` or `FILE`), attribute byte and flags (`D` folder, `H` hidden, `S` system), size, the date and time it was last written by the device's clock (MODIFIED, `-` when the device gives no valid date) and name (folders end with `\`). At the end of the table it prints the device error code that ended `FINDNEXT`: `🟢` for `0x0185` (file or folder not found), or `🟠` for any other code (which may mean the listing was cut short).
 
 ### Download a file
 
@@ -181,7 +181,8 @@ Open TBDs in `docs/autocal-v2-file-transfer-spec.md`. The first run on a real Au
 - 🟢 End of file on `READ` is a 0-byte reply after a short final block. No `0x0189` and no error reply in 46 downloads.
 - 🟢 The initial `CLOSE` answers normally when nothing is open (no `0x0188`).
 - 🟠 Meaning of the `PING_SELF` reply state byte: it was `0x00` every time, so `0x01`, `0x02` and `0xFF` are still unexplained.
-- 🟠 Meaning of directory-record fields at offsets `0x04` (packed date/time), `0x08` (extra u32) and `0x4E`/`0x60`/`0x6C` (three NUL-terminated text columns).
+- 🟢 The directory record's date and time (offset `0x04`) is FAT/DOS packed; `ls` shows it as MODIFIED.
+- 🟠 Meaning of directory-record fields at offsets `0x08` (extra u32) and `0x4E`/`0x60`/`0x6C` (three NUL-terminated text columns).
 - 🟠 Firmware other than 2.07.139, the web app and the Android app are untested on a device.
 
 ## Design notes

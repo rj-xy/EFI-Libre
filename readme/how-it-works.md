@@ -52,7 +52,7 @@ To copy a file:
 
 All of the above comes from reading the Windows software. On 2026-12-19 it was checked on a real AutoCal V2 (firmware 2.07.139) plugged into a Linux laptop, and it worked as described: slot byte `7`, the long header, paths without a `00` byte, a 4-byte size reply, and `0x0185` at the end of a listing. All 46 files on the device were copied. See the [device report](../device-reports/2026-12-19-autocal-v2/README.md).
 
-The spec's "Open questions" table lists what is still open, such as the date and time fields of a directory entry. Either the `efi` tool's frame log (`--verbose --log <file>`) or a USB capture of the Windows software answers them (see [windows-vm.md](windows-vm.md)).
+The spec's "Open questions" table lists what is still open, such as the meaning of the extra number and text columns in a directory entry. (The entry's date and time turned out to be the standard DOS format, and `efi ls` shows it.) Either the `efi` tool's frame log (`--verbose --log <file>`) or a USB capture of the Windows software answers them (see [windows-vm.md](windows-vm.md)).
 
 ## How the protocol was found
 

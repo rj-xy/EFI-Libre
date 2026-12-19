@@ -31,6 +31,7 @@ There is no `\EFILive\Trace` folder on this device. The full list with sizes and
 | `CLOSE` with no file open | 🟢 Answers normally, no `0x0188` |
 | `PING_SELF` state byte | `0x00` every time |
 | Reply slot byte and 32-bit argument | Slot byte `0x00` in every reply; the argument holds small numbers (0 to 7) whose meaning is still open |
+| Directory record date and time | 🟢 FAT/DOS packed at offset `0x04`: every entry decodes to a valid date; the DTC report's matches the time inside it, and EFILive's controller files match their build date. The number at `0x08` is `0` and the text columns are empty on every entry |
 | Volumes | Volume 1 holds `\EFILive\Config`; volume 2 holds `\EFILive\Scan` and `\EFILive\Tune` |
 
 ## Files
