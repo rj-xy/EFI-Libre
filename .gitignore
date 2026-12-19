@@ -32,3 +32,8 @@ docs/EFILive AutoCal Info For End Users.pdf
 *.efi
 # Except the public sample tunes in samples/ (see samples/README.md).
 !samples/*.ctz
+
+# Device reports (device-reports/README.md): the logs and manifests are public,
+# the files copied off the device and the full download log are the owner's.
+device-reports/*/private/
+!device-reports/*/logs/*.log

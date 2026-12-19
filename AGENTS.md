@@ -12,6 +12,7 @@ EFI Libre: free Linux/macOS tools for owners of EFILive devices (FlashScan, Auto
 | `.github/` | CI and release workflows; `scripts/next-version.bash` works out the next `vX.Y.Z` | 🟢 implementer |
 | `docs/autocal-v2-file-transfer-spec.md` | Interface spec: the only bridge between the two sides | 🟢 both |
 | `docs/EFILive-FlashScan-V2-Serial-Protocol.pdf` | EFILive's public dyno serial protocol; local copy only, git-ignored (EFILive's copyright) | 🟢 both |
+| `device-reports/` | Runs against real devices: public frame logs and manifests; copied files in each run's git-ignored `private/` | 🟢 both |
 | `readme/` | Pages for people: `status.md`, `development.md`, `how-it-works.md`, `cli-design.md` (for developers), `efilive-software.md`, `windows-vm.md` | 🟢 both |
 | `tools/` | Bash scripts for a Windows 11 VM running EFILive V8, plus USB passthrough | 🟠 analyst |
 | `re/` | Extracted EFILive V8 files, Ghidra projects, decompiler output, notes | 🔴 analyst only |
