@@ -37,3 +37,6 @@ docs/EFILive AutoCal Info For End Users.pdf
 # the files copied off the device and the full download log are the owner's.
 device-reports/*/private/
 !device-reports/*/logs/*.log
+
+# Reports for a device owner about their own car and files (names, VINs): never published.
+/owner-reports/
