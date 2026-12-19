@@ -7,12 +7,11 @@ EFI Libre is free, open-source software for people who own an EFILive device. It
 
 - 🟢 **Web app:** open [rj-xy.github.io/efi-libre](https://rj-xy.github.io/efi-libre/) in Chrome, Edge or Brave, plug the AutoCal in and press Connect. Nothing to install.
 - 🟢 **Android app:** an APK on the [Releases page](https://github.com/rj-xy/efi-libre/releases), for phones and tablets with a USB-OTG cable.
-- 🟢 **Command line:** `efi`, for Linux.
+- 🟢 **Command line:** `efi`, for Linux. Tested on a real AutoCal V2 (2026-12-19).
 
 It is read-only: it cannot tune, flash, log, delete or change anything on the device. It is not a replacement for the official EFILive software, and it is an independent project, not made or endorsed by EFILive Limited.
 
-> [!WARNING]
-> 🟠 Neither the app nor `efi` has been tested against a real AutoCal yet. See [readme/status.md](readme/status.md).
+🟢 **Works on Linux.** On 2026-12-19 a friend of the project plugged his AutoCal V2 into his Linux laptop, and `efi` listed and downloaded every file on it: 46 of 46, sizes matching. 🟠 The web app and the Android app have not been run against a real AutoCal yet. See [readme/status.md](readme/status.md) and the [device report](device-reports/2026-12-19-autocal-v2/README.md).
 
 ## Web app
 
@@ -144,6 +143,7 @@ More in [cli/README.md](cli/README.md#troubleshooting). To report a problem, ope
 ## More documentation
 
 - [readme/status.md](readme/status.md): what is tested and what is not yet confirmed on a device.
+- [device-reports/](device-reports/README.md): runs against real devices, with their frame logs.
 - [readme/app.md](readme/app.md): how the web and Android app are built, tested and released.
 - [readme/how-it-works.md](readme/how-it-works.md): plain-language overview of how the AutoCal talks to a computer.
 - [readme/development.md](readme/development.md): running from source, tests, releases, repository layout and how to contribute.

@@ -46,7 +46,7 @@ All of these are in `V8/Firmware/` of the install:
 | `EFILiveRecovery/` | FlashScan V2 | Older 2.05.x boot block and firmware, used to recover a device |
 
 - 🔴 The `.efw` files are encrypted (about 7.99 bits of entropy per byte). Nothing about the device protocol can be learned from them, so the PC software was the only source.
-- 🟠 If the owner's AutoCal runs other firmware than 2.08.222, the protocol may differ. EFILive V8 shows the version on the device's information page, and `efi info` prints it.
+- 🟠 If the owner's AutoCal runs other firmware than 2.08.222, the protocol may differ. The first device it was tried on (2026-12-19) runs 2.07.139 and needed nothing different. EFILive V8 shows the version on the device's information page, and `efi info` prints it.
 
 ## Drivers
 

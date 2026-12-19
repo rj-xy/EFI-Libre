@@ -48,17 +48,11 @@ To copy a file:
 3. Read 16 KB blocks until a reply has 0 bytes or reports end of file.
 4. Close the file.
 
-## What is still unconfirmed
+## Checked on a real device
 
-All of the above comes from reading the Windows software, not from watching a real device. The spec's "Open questions" table lists what one session with a real AutoCal should settle:
+All of the above comes from reading the Windows software. On 2026-12-19 it was checked on a real AutoCal V2 (firmware 2.07.139) plugged into a Linux laptop, and it worked as described: slot byte `7`, the long header, paths without a `00` byte, a 4-byte size reply, and `0x0185` at the end of a listing. All 46 files on the device were copied. See the [device report](../device-reports/2026-12-19-autocal-v2/README.md).
 
-- the slot byte;
-- the header length;
-- whether paths end with a `00` byte;
-- the reply to the size query;
-- the error that ends a listing.
-
-Either the `efi` tool's frame log (`--verbose --log <file>`) or a USB capture of the Windows software answers them (see [windows-vm.md](windows-vm.md)).
+The spec's "Open questions" table lists what is still open, such as the date and time fields of a directory entry. Either the `efi` tool's frame log (`--verbose --log <file>`) or a USB capture of the Windows software answers them (see [windows-vm.md](windows-vm.md)).
 
 ## How the protocol was found
 

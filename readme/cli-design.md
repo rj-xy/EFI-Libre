@@ -77,7 +77,7 @@ uv run --directory cli pytest -v
 
 As of 2026-12-14.
 
-- 🟠 The tool has never been run against a real AutoCal. The spec's "Open questions" table lists what the first run must show.
+- 🟢 The tool works on a real AutoCal V2 on Linux (firmware 2.07.139, 2026-12-19: [device report](../device-reports/2026-12-19-autocal-v2/README.md)). The spec's "Open questions" table lists what is still open.
 - 🟠 macOS is untested. It needs `libusb` installed and has no udev step.
 - A FlashScan V2 should work with `--pid 0xE4A1` and a slot from 2 to 6, because it speaks the same protocol. That is untested.
 - V3 devices are not supported. They are not FTDI devices and need a different transport.

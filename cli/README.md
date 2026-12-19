@@ -4,7 +4,7 @@ Built on 2026-12-13 from `docs/autocal-v2-file-transfer-spec.md` (draft, 2026-12
 
 A read-only Linux command-line tool that talks to an EFILive AutoCal V2 over USB to identify the device, list stored folders and copy files off it byte for byte. It replaces the device-facing half of Windows HAPI (`EFILive_Hapi.exe`) for file retrieval only. Writing, deleting, formatting, firmware flashing, licensing and vehicle/ECU operations are out of scope and rejected by the frame builder.
 
-Status on 2026-12-14: 🟢 complete, 286 offline tests pass. 🟠 It has never been run against a real AutoCal, so the points under [Not yet confirmed](#not-yet-confirmed) are open.
+Status on 2026-12-19: 🟢 complete, 286 offline tests pass, and 🟢 tested on a real AutoCal V2 on Linux: on 2026-12-19 it listed and downloaded all 46 files on a friend's device (firmware 2.07.139) with no errors ([device report](../device-reports/2026-12-19-autocal-v2/README.md)). The points still open are under [Not yet confirmed](#not-yet-confirmed).
 
 ## One-time setup
 
@@ -170,19 +170,19 @@ From `docs/autocal-v2-file-transfer-spec.md`:
 
 ## Not yet confirmed
 
-Open TBDs in `docs/autocal-v2-file-transfer-spec.md` (draft, 2026-12-13; pending a live USB capture):
+Open TBDs in `docs/autocal-v2-file-transfer-spec.md`. The first run on a real AutoCal V2 (firmware 2.07.139, 2026-12-19, [device report](../device-reports/2026-12-19-autocal-v2/README.md)) settled most of them; the fallbacks stay in place for other firmware.
 
-- 🟠 Whether path string payloads end with a `00` byte (`--string-mode auto` tries without `00` first and retries once with `00` on `0x0183`/`0x0184`/`0x0185`).
-- 🟠 Whether the firmware checks header byte 4 (slot byte; default `7`, override with `--slot`).
-- 🟠 Whether any file command uses the 32-bit argument in long-header bytes 6–9 (currently always `0`).
-- 🟠 Whether the AutoCal V2 accepts the 12-byte long header or falls back to the 8-byte short header.
-- 🟠 Whether file access works without `SETBCMODE` (`0x8604`) and `PTM_PROTOCOL` (`0x8800`).
-- 🟠 Meaning of the `PING_SELF` reply state byte (`0x01`, `0x02`, `0xFF`) and its ordering relative to `GETMODEL`.
-- 🟠 Exact error code returned by `FINDNEXT` at the end of a listing (probably `0x0185`; `ls` prints whatever code ended the listing and flags any code other than `0x0185` with `🟠`).
-- 🟠 `SIZE` reply layout: Explorer sends `SIZE` but never reads its reply, so no V8 code shows the format. A 4-byte little-endian count is the best guess; `get` treats it as advisory (warns on a difference or uncheckable reply, never discards a completed copy).
-- 🟠 Whether end of file on `READ` is a 0-byte reply, a short final block, or `0x0189` (0-byte reply and `0x0189` both complete the copy; any other error reply during `READ` keeps the `.part` file, reports the error code and exits with status `1`).
-- 🟠 Whether the initial `CLOSE` returns `0x0188` when nothing is open (ignored either way).
+- 🟢 Path string payloads need no `00` byte: `FINDFIRST` and `OPEN` worked without it, and `--string-mode auto` never retried.
+- 🟢 Slot byte `7` works (override with `--slot`).
+- 🟢 The 12-byte long header works first time, with the 32-bit argument in bytes 6–9 left at `0`.
+- 🟢 File access works without `SETBCMODE` (`0x8604`) and `PTM_PROTOCOL` (`0x8800`): no `0x010C` (busy) reply.
+- 🟢 `FINDNEXT` ends a listing with `0x0185`.
+- 🟢 `SIZE` replies with a 4-byte little-endian count, which matched all 46 files. `get` still treats it as advisory.
+- 🟢 End of file on `READ` is a 0-byte reply after a short final block. No `0x0189` and no error reply in 46 downloads.
+- 🟢 The initial `CLOSE` answers normally when nothing is open (no `0x0188`).
+- 🟠 Meaning of the `PING_SELF` reply state byte: it was `0x00` every time, so `0x01`, `0x02` and `0xFF` are still unexplained.
 - 🟠 Meaning of directory-record fields at offsets `0x04` (packed date/time), `0x08` (extra u32) and `0x4E`/`0x60`/`0x6C` (three NUL-terminated text columns).
+- 🟠 Firmware other than 2.07.139, the web app and the Android app are untested on a device.
 
 ## Design notes
 

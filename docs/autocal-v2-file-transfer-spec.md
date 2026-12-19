@@ -1,6 +1,6 @@
 # AutoCal V2 file transfer: interface specification
 
-Status: 🟠 draft, 2026-12-13. Complete from static analysis of EFILive V8.4.94 (HAPI and Explorer), matching AutoCal firmware 2.08.222. Not yet checked against a USB capture. Sections marked **TBD** are not yet known. The file commands were analysed twice independently on 2026-12-13 with the same result. The one disagreement, whether string payloads end with a `00` byte, is open (see [Strings](#strings)). A read-only tool was written from this document on 2026-12-13 and 2026-12-14 (`cli/`, 286 offline tests). It has not been run against a device. What its first run has to show is listed under [Open questions](#open-questions).
+Status: 🟠 draft, 2026-12-13. Complete from static analysis of EFILive V8.4.94 (HAPI and Explorer), matching AutoCal firmware 2.08.222. Not yet checked against a USB capture. Sections marked **TBD** are not yet known. The file commands were analysed twice independently on 2026-12-13 with the same result. The one disagreement, whether string payloads end with a `00` byte, is open (see [Strings](#strings)). A read-only tool was written from this document on 2026-12-13 and 2026-12-14 (`cli/`, 286 offline tests). 🟢 On 2026-12-19 it ran against a real AutoCal V2 with firmware **2.07.139** on Linux and copied all 46 files with no errors; the answers are in [Open questions](#open-questions) and the [device report](../device-reports/2026-12-19-autocal-v2/README.md).
 
 This document describes how a host computer lists and downloads files stored in an EFILive AutoCal V2's internal memory. It is the only input for the clean-room Linux tool (see [Clean-room rules](#clean-room-rules)).
 
@@ -250,30 +250,30 @@ Device error codes the file tool can meet (meanings summarised):
 
 ## Open questions
 
-Nothing below has been seen on a real device. Each answer appears in a frame log of the Linux tool, which prints every request and reply frame in hex. These are the questions its implementer asked, with what the tool does until each is answered.
+These are the questions the Linux tool's implementer asked, with what the tool does about each. Each answer shows in the tool's frame log, which prints every request and reply frame in hex. The first run on a real device answered most of them: an AutoCal V2 with firmware 2.07.139, on Linux, on 2026-12-19 ([device report](../device-reports/2026-12-19-autocal-v2/README.md)). The tool keeps its fallbacks, because other firmware may answer differently.
 
-| Question | What the tool does until then | Where the answer shows |
+| Question | What the tool does | Answer (2026-12-19, firmware 2.07.139) |
 | --- | --- | --- |
-| Does the firmware check the slot byte, and is `7` right for the first AutoCal? | Sends `7` | Any reply to the first `PING_SELF` |
-| Does firmware 2.08.222 take the 12-byte long header? | Sends the long header; on no usable reply, or a reply that says the frame could not be parsed, retries with the short header | Header of the first reply; a 🪵 note when it fell back |
-| Does a path string end with a `00` byte? | Sends no `00`; on error `0x0183`, `0x0184` or `0x0185` retries once with `00` | The `FINDFIRST` and `OPEN` exchanges |
-| Are the two reset commands HAPI sends on connect needed before file access? | Does not send them | A file command that answers `0x010C` (busy) means they are needed |
-| What does `SIZE` reply? | Treats a 4-byte little-endian count as a guess and only warns on a difference | The `SIZE` exchange |
-| Which error code ends a listing? `0x0185` is expected | Treats any error reply as the end and prints the code | The last `FINDNEXT` exchange |
-| How is the end of a file signalled: a 0-byte reply, error `0x0189`, or a short final block? | Stops on a 0-byte reply or `0x0189`; any other error is a failure | The last `READ` exchanges of a file that is not a whole number of blocks |
-| Does `CLOSE` answer `0x0188` when no file is open? | Ignores any `CLOSE` error | The first `CLOSE` of a download |
-| What do the `PING_SELF` state bytes `0x01`, `0x02` and `0xFF` mean? | Prints the byte | The `PING_SELF` reply |
-| What are the date and time at `0x04`, the number at `0x08`, and the three text columns of the directory record? | Prints them raw | `ls` of a folder whose dates are known from the Windows software |
-| Are there folders outside the four known ones, and which volume holds `\EFILive` and `\`? | Requires `--volume` for unknown paths | `ls` with `--volume 1` and `--volume 2` |
-| Must an AutoCal be linked to a FlashScan before it will copy files? | Reports the error | `0x010D` on any file command |
-| What does the device put in the reply's slot byte and 32-bit argument? | Ignores both | Any reply header |
+| Does the firmware check the slot byte, and is `7` right for the first AutoCal? | Sends `7` | 🟢 `7` works. Whether other values are refused is not tested |
+| Does the firmware take the 12-byte long header? | Sends the long header; on no usable reply, or a reply that says the frame could not be parsed, retries with the short header | 🟢 Yes, first time, with the 32-bit argument `0`. No fallback |
+| Does a path string end with a `00` byte? | Sends no `00`; on error `0x0183`, `0x0184` or `0x0185` retries once with `00` | 🟢 No `00` needed: `FINDFIRST` and `OPEN` worked without it |
+| Are the two reset commands HAPI sends on connect needed before file access? | Does not send them | 🟢 Not needed: no `0x010C` (busy) reply |
+| What does `SIZE` reply? | Treats a 4-byte little-endian count as a guess and only warns on a difference | 🟢 A 4-byte little-endian byte count. It matched all 46 files |
+| Which error code ends a listing? `0x0185` is expected | Treats any error reply as the end and prints the code | 🟢 `0x0185` |
+| How is the end of a file signalled: a 0-byte reply, error `0x0189`, or a short final block? | Stops on a 0-byte reply or `0x0189`; any other error is a failure | 🟢 A short final block, then a 0-byte reply. No `0x0189` |
+| Does `CLOSE` answer `0x0188` when no file is open? | Ignores any `CLOSE` error | 🟢 No: it answers normally |
+| What do the `PING_SELF` state bytes `0x01`, `0x02` and `0xFF` mean? | Prints the byte | 🟠 Open: the byte was `0x00` every time |
+| What are the date and time at `0x04`, the number at `0x08`, and the three text columns of the directory record? | Prints them raw | 🟠 Open: needs a folder whose dates are known from the Windows software |
+| Are there folders outside the four known ones, and which volume holds `\EFILive` and `\`? | Requires `--volume` for unknown paths | 🟢 Both volumes have `\` and `\EFILive`. Volume 1 holds `Config`; volume 2 holds `Scan` and `Tune` (with an empty `Tune\Read`). No other folders, and no `Trace` on this device |
+| Must an AutoCal be linked to a FlashScan before it will copy files? | Reports the error | 🟢 No `0x010D` on this device. Whether it is linked was not checked |
+| What does the device put in the reply's slot byte and 32-bit argument? | Ignores both | 🟠 Slot byte `0x00` in every reply. The argument holds small numbers (0 to 7); their meaning is open |
 
 ## Validation plan
 
 1. Analyst records USB traffic (Linux `usbmon` + Wireshark) while EFILive V8 Explorer in the Windows VM copies one file off the owner's AutoCal. The recording confirms or corrects every value above.
 2. Implementer's tool lists the same files and downloads the same file; the two copies must match byte for byte (`sha256sum`).
 3. A frame log from the Linux tool answers the same questions without the VM: it prints every request and reply frame in hex, so its `PING_SELF`, `GETMODEL`, `GETAPPVER`, `FINDFIRST` and `OPEN` exchanges show which header, slot byte and string form the device accepts. Those are read-only commands.
-4. Procedure for the first run (2026-12-14, not done yet). Install the udev rule from `cli/70-autocal-v2.rules` (needs `sudo`). Plug the AutoCal into the laptop without passing it through to the Windows VM. Then run, in this order from the root of the EFI Libre checkout, each with `--verbose --log <file>`:
+4. Procedure for the first run (written 2026-12-14; 🟢 done on 2026-12-19, see the [device report](../device-reports/2026-12-19-autocal-v2/README.md)). Install the udev rule from `cli/70-autocal-v2.rules` (needs `sudo`). Plug the AutoCal into the laptop without passing it through to the Windows VM. Then run, in this order from the root of the EFI Libre checkout, each with `--verbose --log <file>`:
 
 ```bash
 uv run --directory cli efi --verbose --log /tmp/efi-info.log info

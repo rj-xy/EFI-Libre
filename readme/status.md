@@ -1,19 +1,21 @@
 # Status
 
-Written 2026-12-14. What is known to work, what is still unconfirmed on a real device, and what to do next.
+Updated 2026-12-19. What is known to work, what is still unconfirmed on a real device, and what to do next.
 
-The tool is complete, passes 286 offline tests, and has never been run against a real AutoCal.
+🟢 **`efi` works on Linux with a real AutoCal V2.** On 2026-12-19 a friend of the project plugged his AutoCal V2 (firmware 2.07.139) into his Linux laptop and ran `efi` from a checkout at `dc11a52` (v1.0.6). It connected first time, listed both volumes and downloaded all 46 files on the device (689,795 bytes) with no errors. Every size matched the listing, and two full copies were identical. Details and frame logs: [device-reports/2026-12-19-autocal-v2](../device-reports/2026-12-19-autocal-v2/README.md).
 
-- 🟢 The protocol comes from static analysis of EFILive V8.4.94. The frames the tool sends match the ones the Windows software builds.
-- 🟠 Not yet confirmed on a device: the device slot byte, the header length the firmware expects, whether path strings end in a `00` byte, and the reply of the size query. The tool tries the likely form first and falls back where it can. Its frame log shows which form the device accepted.
+- 🟢 The protocol comes from static analysis of EFILive V8.4.94, and the device accepted it as built: slot byte `7`, the 12-byte long header, path strings without a `00` byte, no reset commands on connect. No fallback was needed.
+- 🟢 `SIZE` replies with a 4-byte little-endian count, listings end on error `0x0185`, and a file ends with a 0-byte `READ` reply.
+- 🟢 The tool passes 286 offline tests.
+- 🟠 The web app and the Android app share the CLI's protocol code (ported to Dart) but have not been run against a real AutoCal yet.
 - 🟠 No download has yet been compared byte for byte with a copy made by the Windows software.
-- 🟠 The AutoCal's firmware is assumed to be 2.08.222, the version EFILive V8.4.94 ships. It has not been read off the device yet; `efi info` prints it.
+- 🟠 Only firmware 2.07.139 has been seen. The spec was written against 2.08.222, the version EFILive V8.4.94 ships; nothing in the run needed it.
+- 🟠 macOS and the FlashScan V2 are untested.
 
-The full list of open points is under "Not yet confirmed" in [cli/README.md](../cli/README.md#not-yet-confirmed) and "Open questions" in `docs/autocal-v2-file-transfer-spec.md`.
+The points still open are under "Not yet confirmed" in [cli/README.md](../cli/README.md#not-yet-confirmed) and "Open questions" in `docs/autocal-v2-file-transfer-spec.md`.
 
 ## Next steps
 
-1. Install `efi` and its udev rule (see [Install](../README.md#install)).
-2. Plug the AutoCal into the computer, not into the Windows VM.
-3. Run `info`, then `ls '\EFILive\Scan'`, then `get`, each with `--verbose --log <file>`. Copy what the logs show into the "Open questions" table of `docs/autocal-v2-file-transfer-spec.md`. The exact commands are in its "Validation plan".
-4. Copy the same file with EFILive Explorer in the Windows VM ([windows-vm.md](windows-vm.md)) and check that both copies have the same `sha256sum`.
+1. Run the web app on Linux in Chrome against an AutoCal, then the Android app, and add a device report for each.
+2. Copy the same file with EFILive Explorer in the Windows VM ([windows-vm.md](windows-vm.md)) and check that both copies have the same `sha256sum`.
+3. Settle the remaining open questions: the directory record's date, time and text columns, against dates known from the Windows software.
